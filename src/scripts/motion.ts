@@ -138,6 +138,39 @@ $$('[data-day]').forEach((d) => {
   ss.forEach((s, k) => { s.addEventListener('mouseenter', () => on(k)); s.addEventListener('focus', () => on(k)); s.addEventListener('click', () => on(k)); });
 });
 
+/* ── hero booking bar: pick dates + guests, then hand them to the pricing section ── */
+$$<HTMLFormElement>('[data-hero-book]').forEach((f) => {
+  const inp = f.querySelector<HTMLInputElement>('[data-in]')!, out = f.querySelector<HTMLInputElement>('[data-out]')!;
+  const minN = +f.dataset.min!, maxN = +f.dataset.max!, maxG = +f.dataset.guestsMax!;
+  const iso = (d: Date) => d.toISOString().slice(0, 10);
+  const fmt = (d: Date) => d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+  const add = (d: Date, n: number) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+  let guests = 2;
+  inp.min = iso(new Date());
+  const sync = () => {
+    const a = inp.valueAsDate;
+    if (a) {
+      out.min = iso(add(a, minN)); out.max = iso(add(a, maxN));
+      if (!out.valueAsDate || out.valueAsDate < add(a, minN) || out.valueAsDate > add(a, maxN)) out.valueAsDate = add(a, minN);
+    }
+    f.querySelector('[data-in-text]')!.textContent = a ? fmt(a) : 'Add date';
+    f.querySelector('[data-out-text]')!.textContent = out.valueAsDate ? fmt(out.valueAsDate) : 'Add date';
+    f.querySelector('[data-g-out]')!.textContent = String(guests);
+  };
+  inp.addEventListener('change', sync); out.addEventListener('change', sync);
+  $$<HTMLButtonElement>('[data-g]', f).forEach((b) => b.addEventListener('click', () => { guests = clamp(guests + +b.dataset.g!, 1, maxG); sync(); }));
+  // open the native picker on click where supported
+  [inp, out].forEach((i) => i.addEventListener('click', () => { try { i.showPicker(); } catch {} }));
+  f.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!inp.valueAsDate) { try { inp.showPicker(); } catch { inp.focus(); } return; }
+    const nights = Math.round((out.valueAsDate!.getTime() - inp.valueAsDate.getTime()) / 864e5);
+    dispatchEvent(new CustomEvent('sunono:dates', { detail: { arrive: inp.value, nights, guests } }));
+    document.getElementById('book')?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+  });
+  sync();
+});
+
 /* ── price estimate ── */
 $$<HTMLFormElement>('[data-price]').forEach((f) => {
   const price = +f.dataset.price!, fees: [string, number][] = JSON.parse(f.dataset.fees!);
@@ -163,6 +196,11 @@ $$<HTMLFormElement>('[data-price]').forEach((f) => {
     st[k] = clamp(st[k] + (b.dataset.inc ? 1 : -1), lim[k][0], lim[k][1]); render();
   }));
   arrive.addEventListener('change', render);
+  addEventListener('sunono:dates', (e) => {
+    const d = (e as CustomEvent).detail;
+    arrive.value = d.arrive; st.nights = clamp(d.nights, lim.nights[0], lim.nights[1]); st.guests = clamp(d.guests, lim.guests[0], lim.guests[1]);
+    render();
+  });
   render();
 });
 

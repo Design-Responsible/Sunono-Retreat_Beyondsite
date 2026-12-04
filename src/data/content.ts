@@ -38,6 +38,14 @@ export const hero = {
   sub: 'Some very quiet, some bold with loud character. Whatever the space you’re looking for, Sunono Retreat has a bit of everything.',
   place: ['Scottish countryside', '· 200 years old'],
   facts: ['15 hectares', '· a private garden and lake'],
+  // The "summary of grandeur": what a booker should know at a glance.
+  highlights: ['200-year-old Victorian house', '15-hectare estate', 'Private garden & lake', 'Ochil Hills, near Kinross'],
+  booking: {
+    cta: 'Check availability',
+    note: 'For writers, artists, readers and families',
+    // PLACEHOLDER limits until the client confirms real ones (shared with the pricing section).
+    minNights: 2, maxNights: 28, maxGuests: 4,
+  },
   photos: [
     { src: '/images/estate.jpg', alt: 'The house, its lawn and the lake from above' },
     { src: '/images/house-front.jpg', alt: 'The front of the Victorian house through the larch branches' },

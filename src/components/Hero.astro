@@ -1,5 +1,6 @@
 ---
 import { hero } from '../data/content';
+import Icon from './Icon.astro';
 const SLATS = 12;
 ---
 <section class="hero" aria-label="Introduction" data-blinds data-hold="5000" data-dur="1800" data-slats={SLATS}>
@@ -17,10 +18,31 @@ const SLATS = 12;
       <p class="t-display l2">{hero.line2}</p>
       <p class="t-lead sub">{hero.sub}</p>
     </div>
-    <div class="meta">
-      <div class="facts">{hero.place.map((f) => <p>{f}</p>)}</div>
-      <div class="facts">{hero.facts.map((f) => <p>{f}</p>)}</div>
-    </div>
+    <ul class="hl" aria-label="At a glance">
+      {hero.highlights.map((f) => <li>{f}</li>)}
+    </ul>
+    <form class="bk" aria-label="Check availability" data-hero-book data-min={hero.booking.minNights} data-max={hero.booking.maxNights} data-guests-max={hero.booking.maxGuests}>
+      <label class="f">
+        <span class="k">Check-in</span>
+        <span class="v" data-in-text>Add date</span>
+        <input type="date" data-in aria-label="Check-in date" />
+      </label>
+      <label class="f">
+        <span class="k">Check-out</span>
+        <span class="v" data-out-text>Add date</span>
+        <input type="date" data-out aria-label="Check-out date" />
+      </label>
+      <div class="f g">
+        <span class="k" id="hb-guests">Guests</span>
+        <div class="step" role="group" aria-labelledby="hb-guests">
+          <button type="button" data-g="-1" aria-label="One guest fewer"><Icon name="minus" /></button>
+          <output class="v" data-g-out>2</output>
+          <button type="button" data-g="1" aria-label="One guest more"><Icon name="plus" /></button>
+        </div>
+      </div>
+      <button class="go" type="submit">{hero.booking.cta} <Icon name="arrow" class="arrow" /></button>
+      <p class="note">{hero.booking.note}</p>
+    </form>
     <div class="bars" aria-hidden="true">
       {hero.photos.map((_, i) => <span class="bar"><i data-bar={i}></i></span>)}
     </div>
@@ -39,17 +61,58 @@ const SLATS = 12;
   .slats :global(span) { flex: 1; height: 100%; background-size: 100vw 100%; background-position: var(--x) 50%; transform-origin: top; transform: scaleY(0); }
   .scrim { position: absolute; inset: 0; pointer-events: none;
     background: linear-gradient(0deg, rgb(13 12 10 / .82) 0%, rgb(13 12 10 / .5) 34%, rgb(13 12 10 / 0) 66%), linear-gradient(90deg, rgb(13 12 10 / .5) 0%, rgb(13 12 10 / .2) 40%, rgb(13 12 10 / 0) 62%), linear-gradient(180deg, rgb(13 12 10 / .5), rgb(13 12 10 / 0) 22%); }
-  .content { position: absolute; left: 0; right: 0; bottom: 0; padding-bottom: 44px; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 24px 40px; }
+  .content { position: absolute; left: 0; right: 0; bottom: 0; padding-bottom: 64px; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 24px 40px; }
   .titles { grid-column: 1 / -1; }
+  .hl, .bk, .note { grid-column: 1 / -1; }
   .l1, .l2 { opacity: 0; transform: translateY(40px); animation: rise 1.4s var(--ease-out) forwards; }
   .l1 { animation-delay: .5s; }
   .l2 { animation-delay: .65s; color: var(--cream); }
   @keyframes rise { to { opacity: 1; transform: none; } }
   .sub { max-width: 34ch; margin-top: 22px; color: var(--cream); opacity: 0; transform: translateY(24px); animation: rise 1.2s .85s var(--ease-out) forwards; }
-  .meta { display: flex; gap: 10px 36px; flex-wrap: wrap; font-size: 15px; color: var(--cream-soft); opacity: 0; animation: rise 1.2s .95s var(--ease-out) forwards; }
-  .facts { display: flex; gap: 6px; }
+  /* summary of grandeur */
+  .hl { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; opacity: 0; animation: rise 1.2s .95s var(--ease-out) forwards; }
+  .hl li { font-size: 13px; letter-spacing: .02em; color: var(--cream); padding: 7px 14px; border-radius: 999px;
+    background: rgb(239 230 211 / .12); border: 1px solid rgb(239 230 211 / .28); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  /* booking bar, booking.com-style */
+  .bk { position: relative; display: grid; grid-template-columns: 1fr 1fr 1.1fr auto; align-items: stretch; gap: 0;
+    background: #fff; color: var(--navy); border-radius: 18px; padding: 8px; box-shadow: 0 20px 50px rgb(0 0 0 / .28);
+    opacity: 0; animation: rise 1.2s 1.05s var(--ease-out) forwards; max-width: 980px; }
+  .f { position: relative; display: flex; flex-direction: column; justify-content: center; gap: 3px; padding: 10px 20px; border-radius: 12px; cursor: pointer; min-width: 0; }
+  .f + .f::before { content: ''; position: absolute; left: 0; top: 18%; bottom: 18%; width: 1px; background: rgb(40 47 100 / .14); }
+  .f:hover, .f:focus-within { background: rgb(40 47 100 / .05); }
+  .f:hover::before, .f:hover + .f::before, .f:focus-within::before, .f:focus-within + .f::before { opacity: 0; }
+  .k { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: rgb(40 47 100 / .62); }
+  .v { font-size: 16px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .f input[type=date] { position: absolute; inset: 0; opacity: 0; width: 100%; cursor: pointer; }
+  .g { cursor: default; }
+  .step { display: flex; align-items: center; gap: 14px; }
+  .step button { width: 26px; height: 26px; border-radius: 50%; border: 1px solid rgb(40 47 100 / .3); background: none; color: var(--navy); display: grid; place-items: center; cursor: pointer; }
+  .step button:hover { background: var(--navy); color: #fff; }
+  .step button :global(svg) { width: 12px; height: 12px; }
+  .step .v { min-width: 1ch; text-align: center; }
+  .go { display: inline-flex; align-items: center; justify-content: center; gap: 10px; border: 0; border-radius: 12px; padding: 0 28px; margin-left: 6px;
+    background: var(--red); color: #fff; font: inherit; font-size: 16px; font-weight: 500; cursor: pointer; transition: background .25s; }
+  .go:hover { background: #bd3239; }
+  .go :global(.arrow) { width: 14px; height: 14px; transition: transform .3s var(--ease); }
+  .go:hover :global(.arrow) { transform: translateX(3px); }
+  .note { position: absolute; left: 4px; top: calc(100% + 10px); margin: 0; font-size: 13px; color: var(--cream-soft); }
   .bars { display: flex; gap: 6px; align-self: center; }
   .bar { width: 44px; height: 2px; background: rgb(239 230 211 / .22); border-radius: 2px; overflow: hidden; }
   .bar i { display: block; height: 100%; background: var(--cream); transform: scaleX(0); transform-origin: left; }
-  @media (max-width: 700px) { .content { grid-template-columns: 1fr; padding-bottom: 28px; } .bars { order: -1; } }
+  @media (min-width: 1100px) { .content > .bars { position: absolute; right: calc(max(0px, (100vw - var(--max)) / 2) + var(--pad)); bottom: 104px; } }
+  @media (min-width: 701px) and (max-width: 1099px) { .content > .bars { grid-column: 1 / -1; order: -1; } }
+  @media (max-width: 900px) {
+    .bk { grid-template-columns: 1fr 1fr; padding: 6px; }
+    .g { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-between; }
+    .g::before { left: 8%; right: 8%; top: 0; bottom: auto; width: auto; height: 1px; }
+    .go { grid-column: 1 / -1; height: 52px; margin: 4px 0 0; }
+  }
+  @media (max-width: 700px) {
+    .content { grid-template-columns: 1fr; padding-bottom: 46px; gap: 16px; }
+    .bars { position: static; order: -1; }
+    .hl li { font-size: 12px; padding: 6px 11px; }
+    .hl li:nth-child(n+3) { display: none; }
+    .sub { display: none; }
+    .f { padding: 8px 14px; }
+  }
 </style>
