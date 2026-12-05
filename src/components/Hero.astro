@@ -22,6 +22,7 @@ const SLATS = 12;
       {hero.highlights.map((f) => <li>{f}</li>)}
     </ul>
     <form class="bk" aria-label="Check availability" data-hero-book data-min={hero.booking.minNights} data-max={hero.booking.maxNights} data-guests-max={hero.booking.maxGuests}>
+      <p class="card-h">Plan your stay</p>
       <label class="f">
         <span class="k">Check-in</span>
         <span class="v" data-in-text>Add date</span>
@@ -95,12 +96,32 @@ const SLATS = 12;
   .go:hover { background: #bd3239; }
   .go :global(.arrow) { width: 14px; height: 14px; transition: transform .3s var(--ease); }
   .go:hover :global(.arrow) { transform: translateX(3px); }
+  .card-h { display: none; }
   .note { position: absolute; left: 4px; top: calc(100% + 10px); margin: 0; font-size: 13px; color: var(--cream-soft); }
   .bars { display: flex; gap: 6px; align-self: center; }
   .bar { width: 44px; height: 2px; background: rgb(239 230 211 / .22); border-radius: 2px; overflow: hidden; }
   .bar i { display: block; height: 100%; background: var(--cream); transform: scaleX(0); transform-origin: left; }
   @media (min-width: 1100px) { .content > .bars { position: absolute; right: calc(max(0px, (100vw - var(--max)) / 2) + var(--pad)); bottom: 104px; } }
   @media (min-width: 701px) and (max-width: 1099px) { .content > .bars { grid-column: 1 / -1; order: -1; } }
+  /* side card: right of the headline, over the trees */
+  @media (min-width: 1100px) {
+    .content { grid-template-columns: 1fr 380px; column-gap: 56px; padding-bottom: 56px; }
+    .titles { grid-column: 1; }
+    .l1, .l2 { font-size: clamp(56px, 5.9vw, 104px); }
+    .sub { font-size: clamp(18px, 1.6vw, 24px); }
+    .hl { grid-column: 1; }
+    .bk { grid-column: 2; grid-row: 1 / span 2; align-self: end; max-width: none;
+      grid-template-columns: 1fr 1fr; padding: 22px; border-radius: 22px; row-gap: 10px;
+      background: rgb(255 255 255 / .94); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+    .card-h { display: block; grid-column: 1 / -1; margin: 0 4px 4px; font-family: var(--font-head); font-size: 24px; line-height: 1.1; color: var(--navy); }
+    .f { border: 1px solid rgb(40 47 100 / .16); padding: 12px 14px; }
+    .f + .f::before { display: none; }
+    .f:nth-of-type(2) { margin-left: 8px; }
+    .g { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-between; }
+    .go { grid-column: 1 / -1; height: 54px; margin: 6px 0 0; }
+    .note { position: static; grid-column: 1 / -1; text-align: center; color: rgb(40 47 100 / .6); font-size: 12.5px; margin-top: 2px; }
+    .content > .bars { bottom: auto; top: -36px; }
+  }
   @media (max-width: 900px) {
     .bk { grid-template-columns: 1fr 1fr; padding: 6px; }
     .g { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-between; }
