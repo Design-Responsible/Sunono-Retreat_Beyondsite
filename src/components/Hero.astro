@@ -122,6 +122,15 @@ const SLATS = 12;
     .note { position: static; grid-column: 1 / -1; text-align: center; color: rgb(40 47 100 / .6); font-size: 12.5px; margin-top: 2px; }
     .content > .bars { bottom: auto; top: -36px; }
   }
+  /* iPad portrait: bigger bar */
+  @media (min-width: 701px) and (max-width: 1099px) {
+    .f { padding: 14px 20px; }
+    .k { font-size: 12px; }
+    .v { font-size: 18px; }
+    .step button { width: 32px; height: 32px; }
+    .go { height: 60px; font-size: 18px; }
+    .note { font-size: 14px; }
+  }
   @media (max-width: 900px) {
     .bk { grid-template-columns: 1fr 1fr; padding: 6px; }
     .g { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-between; }
