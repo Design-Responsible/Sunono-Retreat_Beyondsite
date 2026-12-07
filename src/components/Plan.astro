@@ -52,6 +52,7 @@ import Icon from './Icon.astro';
       <div class="track" data-track>
         {plan.rooms.map((r) => (
           <article class="room">
+            {r.photo && <img class="ph" src={r.photo} alt={r.name === 'Its bathroom' ? 'Bathroom' : r.name} loading="lazy" />}
             <p class="n">{r.n}</p>
             <h3 class="t-card">{r.name}</h3>
             <div class="tags">{r.tags.map((t) => <p>{t}</p>)}</div>
@@ -85,6 +86,9 @@ import Icon from './Icon.astro';
   .tags { display: flex; flex-wrap: wrap; gap: 6px; }
   .tags p { font-size: 13px; padding: 3px 10px; border-radius: 999px; background: var(--card); color: var(--cream-soft); }
   .room .t-small { margin-top: auto; }
+  .room { padding-top: 0; overflow: hidden; }
+  .room .ph { margin: 0 -28px 6px; width: calc(100% + 56px); max-width: none; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+  .room .n { margin-top: -30px; position: relative; box-shadow: 0 0 0 4px var(--rust-deep); }
   @media (max-width: 1000px) { .drawings { grid-template-columns: 1fr 1fr; } .wide { grid-column: 1 / -1; } .track { grid-auto-columns: calc((100% - 16px) / 2); } }
   @media (max-width: 600px) { .drawings { grid-template-columns: 1fr; } .track { grid-auto-columns: 82%; } }
 </style>

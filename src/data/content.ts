@@ -84,15 +84,15 @@ export const plan = {
     { caption: 'carport · 2 cars, EV charger' },
     { caption: 'sauna · cold plunge, outdoor shower' },
   ],
+  // Rooms and photos from the two Airbnb listings (Red Squirrel Room, Garden Room).
+  // Tags only state what the listings say; descriptions describe what the photos show.
   rooms: [
-    { n: 1, name: 'Suites', tags: ['×2', '18 m²', 'queen bed'], text: 'A wall of glass onto the ferns, linen bedding and a wardrobe. One at each end of the house, so each couple has its own quiet corner.' },
-    { n: 2, name: 'Ensuites', tags: ['×2', 'rain shower'], text: 'Rain shower, stone basin and heated floor, with robes and local soaps. Each opens straight off its suite.' },
-    { n: 3, name: 'Living', tags: ['42 m²', 'fireplace', 'records'], text: 'A deep sofa facing the fire and glass on two sides. The record player and a shelf of vinyl are yours to use.' },
-    { n: 4, name: 'Dining', tags: ['seats 6'], text: 'A long blackwood table beside the glass, candlelit after dark. Seats six comfortably, with room for a bottle of Huon cider.' },
-    { n: 5, name: 'Kitchen', tags: ['induction', 'espresso'], text: 'Blackwood island, induction, oven and an espresso machine with local coffee. Everything you need to cook a proper dinner.' },
-    { n: 6, name: 'Deck & bath', tags: ['full length', 'outdoor bath'], text: 'Runs the length of the house over the gully. The stone bath sits at the quiet end, ready in about fifteen minutes.' },
-    { n: 7, name: 'Carport', tags: ['2 cars', 'EV charger'], text: 'Two covered bays at the top of the drive, a charger on the back wall, and the woodstore beside it for the fire and the sauna.' },
-    { n: 8, name: 'Sauna', tags: ['wood-fired', 'cold plunge'], text: 'A short walk down the path. Cedar benches and a wood stove, then the cold plunge and an outdoor shower under the tree ferns.' },
+    { n: 1, name: 'The Red Squirrel Room', photo: '/images/rs-window-desk.jpg', tags: ['king bed', 'private bathroom'], text: 'A king bed under the eaves, a roll-top writing desk by the window, and a small stove with a reading chair beside it.' },
+    { n: 2, name: 'Its bathroom', photo: '/images/rs-bath-tub.jpg', tags: ['roll-top bath'], text: 'A rose roll-top bath on period tiles, a gilt mirror over the fireplace, and candles in the grate.' },
+    { n: 3, name: 'The Garden Room', photo: '/images/gr-twin.jpg', tags: ['2 single beds', 'super king on request', 'private bathroom'], text: 'Twin beds in soft blue, a writing bureau, and a tall window over the garden.' },
+    { n: 4, name: 'Its bathroom', photo: '/images/gr-bathroom.jpg', tags: ['private'], text: 'Toile walls, blue-and-white tiles and a deep window sill looking onto the old stone of the house.' },
+    { n: 5, name: 'The Library', photo: '/images/library.jpg', tags: ['shared'], text: 'Walls of books, a red leather sofa, guitars on their stands and a long table for writing, or for supper.' },
+    { n: 6, name: 'The Hall', photo: '/images/hall-lounge.jpg', tags: ['shared'], text: 'A green Chesterfield and carved chairs at the foot of the staircase, with the house opening out on every side.' },
   ],
 };
 
@@ -109,6 +109,10 @@ export const gallery = {
     { src: '/images/instruments.jpg', caption: 'an oud and two guitars', tag: 'music' },
     { src: '/images/bay-window.jpg', caption: 'the bay window', tag: 'living' },
     { src: '/images/supper.jpg', caption: 'prawns and rice for supper', tag: 'food' },
+    { src: '/images/rs-bed.jpg', caption: 'the Red Squirrel Room', tag: 'rooms' },
+    { src: '/images/rs-fireside.jpg', caption: 'stove and reading chair, Red Squirrel Room', tag: 'rooms' },
+    { src: '/images/rs-bath.jpg', caption: 'the Red Squirrel bathroom', tag: 'bathing' },
+    { src: '/images/gr-tea.jpg', caption: 'a tea tray in the Garden Room', tag: 'rooms' },
   ],
 };
 
