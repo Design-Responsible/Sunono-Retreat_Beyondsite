@@ -10,13 +10,13 @@ const h = (href: string) => (href.startsWith('#') ? `${base}${href}` : href);
     <a class="word" href="/" aria-label="Sunono Retreat, home"><img src="/brand/logo-light.png" alt="Sunono Retreat" width="776" height="275" /></a>
     <nav class="nav" aria-label="Main">
       <div class="strip">
-        {nav.map((l, i) => <a class={`seg c${i % 5}`} href={h(l.href)}>{l.label}</a>)}
-      </div>
+        {nav.map((l) => <a class="seg" data-for={l.href.slice(1)} href={h(l.href)}>{l.label}</a>)}
       <div class="more" data-more>
         <button class="more-btn" aria-expanded="false" aria-haspopup="true">More <Icon name="plus" class="pl" /></button>
         <div class="more-panel" role="menu">
           {navMore.map((l) => <a role="menuitem" href={h(l.href)}>{l.label}</a>)}
         </div>
+      </div>
       </div>
     </nav>
     <a class="book" href={h('#book')}>
@@ -39,23 +39,23 @@ const h = (href: string) => (href.startsWith('#') ? `${base}${href}` : href);
   .word { display: block; line-height: 0; }
   .word img { height: 46px; width: auto; }
   @media (max-width: 700px) { .word img { height: 38px; } }
-  .nav { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 400; }
-  /* brand colour strip: one equal block per link */
-  .strip { display: grid; grid-template-columns: repeat(5, 1fr); border-radius: 14px; overflow: hidden;
-    box-shadow: 0 10px 30px rgb(0 0 0 / .22); }
-  .seg { display: flex; align-items: center; justify-content: center; height: 44px; padding: 0 20px; white-space: nowrap;
-    font-weight: 500; transition: filter .25s, box-shadow .25s; }
-  .seg:hover { filter: brightness(1.08) saturate(1.05); box-shadow: inset 0 -3px 0 rgb(255 255 255 / .55); }
-  .seg:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
-  .c0 { background: var(--navy); color: #fff; }
-  .c1 { background: var(--red); color: #fff; }
-  .c2 { background: var(--mint); color: var(--navy); }
-  .c3 { background: var(--lilac); color: var(--navy); }
-  .c4 { background: var(--pale-blue); color: var(--navy); }
-  .c2:hover, .c3:hover, .c4:hover { box-shadow: inset 0 -3px 0 rgb(40 47 100 / .45); filter: brightness(1.03); }
-  .more-btn { height: 44px; padding: 0 16px; border-radius: 14px; color: var(--cream); background: var(--glass); border: 1px solid var(--glass-line);
-    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); transition: background .25s; }
-  .more-btn:hover { background: rgb(239 230 211 / .22); }
+  .nav { display: flex; align-items: center; gap: 0; font-size: 15px; font-weight: 400; }
+  /* one floating pill whose colour follows the section underneath */
+  .hdr { --pill-bg: rgb(239 230 211 / .14); --pill-fg: var(--cream); --pill-line: rgb(239 230 211 / .3); --pill-hi: rgb(239 230 211 / .16); }
+  .hdr[data-tone='mint']  { --pill-bg: var(--mint);      --pill-fg: var(--navy); --pill-line: transparent; --pill-hi: rgb(40 47 100 / .1); }
+  .hdr[data-tone='navy']  { --pill-bg: var(--navy);      --pill-fg: #fff;        --pill-line: transparent; --pill-hi: rgb(255 255 255 / .14); }
+  .hdr[data-tone='lilac'] { --pill-bg: var(--lilac);     --pill-fg: var(--navy); --pill-line: transparent; --pill-hi: rgb(40 47 100 / .1); }
+  .hdr[data-tone='blue']  { --pill-bg: var(--pale-blue); --pill-fg: var(--navy); --pill-line: transparent; --pill-hi: rgb(40 47 100 / .1); }
+  .hdr[data-tone='red']   { --pill-bg: var(--red);       --pill-fg: #fff;        --pill-line: transparent; --pill-hi: rgb(255 255 255 / .16); }
+  .strip { display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 16px;
+    background: var(--pill-bg); color: var(--pill-fg); border: 1px solid var(--pill-line);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 10px 30px rgb(0 0 0 / .16);
+    transition: background .5s var(--ease), color .5s var(--ease), border-color .5s; }
+  .seg, .more-btn { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 16px; border-radius: 12px; white-space: nowrap;
+    color: inherit; font-weight: 450; transition: background .25s; }
+  .seg:hover, .more-btn:hover, .seg.on { background: var(--pill-hi); }
+  .seg.on { font-weight: 550; }
+  .seg:focus-visible, .more-btn:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
   .more { position: relative; }
   .more-btn { display: inline-flex; align-items: center; gap: 8px; }
   .more-btn .pl { width: 13px; height: 13px; transition: transform .35s var(--ease); }
@@ -69,6 +69,9 @@ const h = (href: string) => (href.startsWith('#') ? `${base}${href}` : href);
   .book { justify-self: end; display: inline-flex; align-items: center; height: 42px; padding: 0 18px; border-radius: 999px; gap: 16px;
     background: var(--glass); border: 1px solid var(--glass-line); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); font-size: 15px; transition: background .3s; }
   .book:hover { background: rgb(239 230 211 / .22); }
+  /* CTA follows the pill once a section tone is set */
+  .hdr[data-tone] .book { background: var(--pill-bg); color: var(--pill-fg); border-color: transparent; box-shadow: 0 10px 30px rgb(0 0 0 / .16); transition: background .5s var(--ease), color .5s var(--ease); }
+  .hdr[data-tone] .book:hover { filter: brightness(1.06); }
   .from { color: var(--cream-muted); }
   .sep { width: 1px; height: 18px; background: var(--glass-line); }
   .go { font-weight: 450; }

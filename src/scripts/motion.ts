@@ -6,7 +6,43 @@ const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
 /* ── header: shade after scrolling, "more" menu, phone sheet ── */
 const header = document.querySelector<HTMLElement>('[data-header]');
-const onScrollHeader = () => header?.classList.toggle('scrolled', scrollY > 40);
+// nav pill takes a brand colour that contrasts with the section under the header
+const TONES: Record<string, string> = { house: 'mint', plan: 'navy', gallery: 'navy', amenities: 'lilac', location: 'navy', guests: 'navy', know: 'blue', book: 'red' };
+const toneSections = Object.keys(TONES).map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+const navLinks = $$<HTMLAnchorElement>('[data-for]');
+const onScrollHeader = () => {
+  header?.classList.toggle('scrolled', scrollY > 40);
+  if (!header) return;
+  const y = header.offsetHeight * 0.6;
+  const cur = toneSections.find((s) => { const r = s.getBoundingClientRect(); return r.top <= y && r.bottom > y; });
+  const tone = cur ? TONES[cur.id] : '';
+  if (header.dataset.tone !== tone) { if (tone) header.dataset.tone = tone; else delete header.dataset.tone; }
+  navLinks.forEach((a) => a.classList.toggle('on', !!cur && a.dataset.for === cur.id));
+};
+
+/* ── alternate nav: ?nav=section → one brand colour per section, contrasting with it ── */
+if (header && new URLSearchParams(location.search).get('nav') === 'section') {
+  header.classList.add('tone');
+  const C = { navy: ['var(--navy)', '#fff'], red: ['var(--red)', '#fff'], mint: ['var(--mint)', 'var(--navy)'],
+    lilac: ['var(--lilac)', 'var(--navy)'], blue: ['var(--pale-blue)', 'var(--navy)'] } as const;
+  const tones: [string, keyof typeof C][] = [
+    ['.hero', 'navy'], ['#house', 'red'], ['#plan', 'navy'], ['#gallery', 'red'], ['#amenities', 'mint'],
+    ['#location', 'navy'], ['#guests', 'navy'], ['#know', 'lilac'], ['#book', 'red'], ['.closer', 'navy'], ['footer', 'blue'],
+  ];
+  const els = tones.map(([s, c]) => [document.querySelector<HTMLElement>(s), c] as const).filter(([e]) => e);
+  const segs = $$<HTMLAnchorElement>('.seg', header);
+  let last = '';
+  const tone = () => {
+    const y = 48; let cur = els[0];
+    for (const pair of els) if (pair[0]!.getBoundingClientRect().top <= y) cur = pair;
+    const id = cur[0]!.id, key = id + cur[1];
+    if (key === last) return; last = key;
+    const [bg, fg] = C[cur[1]];
+    header.style.setProperty('--nav-bg', bg); header.style.setProperty('--nav-fg', fg);
+    segs.forEach((a) => a.classList.toggle('on', !!id && a.getAttribute('href')!.endsWith('#' + id)));
+  };
+  addEventListener('scroll', tone, { passive: true }); tone();
+}
 addEventListener('scroll', onScrollHeader, { passive: true }); onScrollHeader();
 $$('[data-more]').forEach((m) => {
   const b = m.querySelector('button')!;
