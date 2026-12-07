@@ -17,19 +17,19 @@ export const site = {
 };
 
 export const nav = [
-  { label: 'the house', href: '#house' },
-  { label: 'gallery', href: '#gallery' },
-  { label: 'amenities', href: '#amenities' },
-  { label: 'location', href: '#location' },
-  { label: 'reviews', href: '#guests' },
+  { label: 'The House', href: '#house' },
+  { label: 'Gallery', href: '#gallery' },
+  { label: 'Amenities', href: '#amenities' },
+  { label: 'Location', href: '#location' },
+  { label: 'Reviews', href: '#guests' },
 ];
 export const navMore = [
-  { label: 'the plan', href: '#plan' },
-  { label: 'nearby', href: '#nearby' },
-  { label: 'good to know', href: '#know' },
-  { label: 'pricing & contact', href: '#book' },
-  { label: 'more photos', href: '/gallery' },
-  { label: 'message Tom', href: '#ask-tom' },
+  { label: 'The Plan', href: '#plan' },
+  { label: 'Nearby', href: '#nearby' },
+  { label: 'Good to Know', href: '#know' },
+  { label: 'Pricing & Contact', href: '#book' },
+  { label: 'More Photos', href: '/gallery' },
+  { label: 'Message Tom', href: '#ask-tom' },
 ];
 
 export const hero = {

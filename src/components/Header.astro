@@ -11,7 +11,7 @@ const h = (href: string) => (href.startsWith('#') ? `${base}${href}` : href);
     <nav class="nav" aria-label="Main">
       {nav.map((l) => <a href={h(l.href)}>{l.label}</a>)}
       <div class="more" data-more>
-        <button class="more-btn" aria-expanded="false" aria-haspopup="true">more <Icon name="plus" class="pl" /></button>
+        <button class="more-btn" aria-expanded="false" aria-haspopup="true">More <Icon name="plus" class="pl" /></button>
         <div class="more-panel" role="menu">
           {navMore.map((l) => <a role="menuitem" href={h(l.href)}>{l.label}</a>)}
         </div>
