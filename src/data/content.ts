@@ -49,8 +49,10 @@ export const hero = {
   photos: [
     { src: '/images/estate.jpg', alt: 'The house, its lawn and the lake from above' },
     { src: '/images/house-front.jpg', alt: 'The front of the Victorian house through the larch branches' },
-    { src: '/images/entrance.jpg', alt: 'The stone entrance porch and slate roof' },
-    { src: '/images/grill-hut.jpg', alt: 'The red grill hut in the garden, beside a rhododendron in flower' },
+    { src: '/images/library.jpg', alt: 'The Library: walls of books, a red leather sofa and guitars' },
+    { src: '/images/rs-window-desk.jpg', alt: 'The Red Squirrel Room, with its roll-top writing desk' },
+    { src: '/images/hall-lounge.jpg', alt: 'The Hall, with a green Chesterfield at the foot of the stairs' },
+    { src: '/images/gr-twin.jpg', alt: 'The Garden Room in soft blue' },
   ],
 };
 
@@ -87,10 +89,10 @@ export const plan = {
   // Rooms and photos from the two Airbnb listings (Red Squirrel Room, Garden Room).
   // Tags only state what the listings say; descriptions describe what the photos show.
   rooms: [
-    { n: 1, name: 'The Red Squirrel Room', photo: '/images/rs-window-desk.jpg', tags: ['king bed', 'private bathroom'], text: 'A king bed under the eaves, a roll-top writing desk by the window, and a small stove with a reading chair beside it.' },
-    { n: 2, name: 'Its bathroom', photo: '/images/rs-bath-tub.jpg', tags: ['roll-top bath'], text: 'A rose roll-top bath on period tiles, a gilt mirror over the fireplace, and candles in the grate.' },
-    { n: 3, name: 'The Garden Room', photo: '/images/gr-twin.jpg', tags: ['2 single beds', 'super king on request', 'private bathroom'], text: 'Twin beds in soft blue, a writing bureau, and a tall window over the garden.' },
-    { n: 4, name: 'Its bathroom', photo: '/images/gr-bathroom.jpg', tags: ['private'], text: 'Toile walls, blue-and-white tiles and a deep window sill looking onto the old stone of the house.' },
+    { n: 1, name: 'The Red Squirrel Room', photo: '/images/rs-window-desk.jpg', more: [['/images/rs-bed.jpg', 'The bed, from the foot'], ['/images/rs-fireside.jpg', 'The stove and reading chair']], tags: ['king bed', 'private bathroom'], text: 'A king bed under the eaves, a roll-top writing desk by the window, and a small stove with a reading chair beside it.' },
+    { n: 2, name: 'The Squirrel’s Bath', photo: '/images/rs-bath-tub.jpg', more: [['/images/rs-bath.jpg', 'Period tiles and the candlelit fireplace']], tags: ['roll-top bath'], text: 'A rose roll-top bath on period tiles, a gilt mirror over the fireplace, and candles in the grate.' },
+    { n: 3, name: 'The Garden Room', photo: '/images/gr-twin.jpg', more: [['/images/gr-tea.jpg', 'A tea tray on the chest of drawers']], tags: ['2 single beds', 'super king on request', 'private bathroom'], text: 'Twin beds in soft blue, a writing bureau, and a tall window over the garden.' },
+    { n: 4, name: 'The Garden Bath', photo: '/images/gr-bathroom.jpg', tags: ['private'], text: 'Toile walls, blue-and-white tiles and a deep window sill looking onto the old stone of the house.' },
     { n: 5, name: 'The Library', photo: '/images/library.jpg', tags: ['shared'], text: 'Walls of books, a red leather sofa, guitars on their stands and a long table for writing, or for supper.' },
     { n: 6, name: 'The Hall', photo: '/images/hall-lounge.jpg', tags: ['shared'], text: 'A green Chesterfield and carved chairs at the foot of the staircase, with the house opening out on every side.' },
   ],
@@ -109,10 +111,8 @@ export const gallery = {
     { src: '/images/instruments.jpg', caption: 'an oud and two guitars', tag: 'music' },
     { src: '/images/bay-window.jpg', caption: 'the bay window', tag: 'living' },
     { src: '/images/supper.jpg', caption: 'prawns and rice for supper', tag: 'food' },
-    { src: '/images/rs-bed.jpg', caption: 'the Red Squirrel Room', tag: 'rooms' },
-    { src: '/images/rs-fireside.jpg', caption: 'stove and reading chair, Red Squirrel Room', tag: 'rooms' },
-    { src: '/images/rs-bath.jpg', caption: 'the Red Squirrel bathroom', tag: 'bathing' },
-    { src: '/images/gr-tea.jpg', caption: 'a tea tray in the Garden Room', tag: 'rooms' },
+    { src: '/images/entrance.jpg', caption: 'the stone entrance porch', tag: 'the house' },
+    { src: '/images/grill-hut.jpg', caption: 'the grill hut in the garden', tag: 'outdoors' },
   ],
 };
 

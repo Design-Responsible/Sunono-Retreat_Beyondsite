@@ -262,6 +262,30 @@ $$('[data-lightbox-group]').forEach((g) => {
   dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
 });
 
+/* ── room viewer: each room card opens its own photos ── */
+{
+  const dlg = document.querySelector<HTMLDialogElement>('[data-room-dialog]');
+  if (dlg) {
+    const slot = dlg.querySelector<HTMLElement>('[data-rv-slot]')!, cap = dlg.querySelector<HTMLElement>('[data-rv-cap]')!;
+    const nm = dlg.querySelector<HTMLElement>('[data-rv-name]')!, kk = dlg.querySelector<HTMLElement>('[data-rv-k]')!;
+    let set: [string, string][] = [], k = 0;
+    const show = (j: number) => {
+      k = (j + set.length) % set.length;
+      const im = new Image(); im.src = set[k][0]; im.alt = set[k][1];
+      slot.replaceChildren(im); cap.textContent = k === 0 ? '' : set[k][1]; kk.textContent = `${k + 1} / ${set.length}`;
+    };
+    $$<HTMLButtonElement>('[data-room-open]').forEach((b) => b.addEventListener('click', () => {
+      set = JSON.parse(b.dataset.roomOpen!); nm.textContent = b.dataset.roomName!;
+      dlg.classList.toggle('single', set.length < 2); show(0); dlg.showModal();
+    }));
+    dlg.querySelector('[data-rv-close]')!.addEventListener('click', () => dlg.close());
+    dlg.querySelector('[data-rv-prev]')!.addEventListener('click', () => show(k - 1));
+    dlg.querySelector('[data-rv-next]')!.addEventListener('click', () => show(k + 1));
+    dlg.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') show(k - 1); if (e.key === 'ArrowRight') show(k + 1); });
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  }
+}
+
 /* ── photo closer: chip grows into a full-screen window, then three lines ── */
 $$('[data-closer]').forEach((sec) => {
   if (reduce) return;

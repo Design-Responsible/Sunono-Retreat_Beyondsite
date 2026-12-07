@@ -52,7 +52,12 @@ import Icon from './Icon.astro';
       <div class="track" data-track>
         {plan.rooms.map((r) => (
           <article class="room">
-            {r.photo && <img class="ph" src={r.photo} alt={r.name === 'Its bathroom' ? 'Bathroom' : r.name} loading="lazy" />}
+            {r.photo && (
+              <button type="button" class="ph-btn" data-room-open={JSON.stringify([[r.photo, r.name], ...(r.more || [])])} data-room-name={r.name} aria-label={`See photos of ${r.name}`}>
+                <img class="ph" src={r.photo} alt={r.name} loading="lazy" />
+                <span class="count"><Icon name="plus" /> {1 + (r.more?.length || 0)} {1 + (r.more?.length || 0) === 1 ? 'photo' : 'photos'}</span>
+              </button>
+            )}
             <p class="n">{r.n}</p>
             <h3 class="t-card">{r.name}</h3>
             <div class="tags">{r.tags.map((t) => <p>{t}</p>)}</div>
@@ -62,6 +67,12 @@ import Icon from './Icon.astro';
       </div>
     </div>
   </div>
+  <dialog class="rv" data-room-dialog aria-label="Room photos">
+    <button class="rv-close round-btn" data-rv-close aria-label="Close"><Icon name="close" /></button>
+    <figure><div class="rv-slot" data-rv-slot></div><figcaption><span class="rv-name" data-rv-name></span><span class="t-small" data-rv-cap></span><span class="rv-k" data-rv-k></span></figcaption></figure>
+    <button class="rv-nav prev round-btn" data-rv-prev aria-label="Previous photo"><Icon name="left" /></button>
+    <button class="rv-nav next round-btn" data-rv-next aria-label="Next photo"><Icon name="right" /></button>
+  </dialog>
 </section>
 
 <style>
@@ -87,6 +98,25 @@ import Icon from './Icon.astro';
   .tags p { font-size: 13px; padding: 3px 10px; border-radius: 999px; background: var(--card); color: var(--cream-soft); }
   .room .t-small { margin-top: auto; }
   .room { padding-top: 0; overflow: hidden; }
+  .ph-btn { position: relative; display: block; margin: 0 -28px 6px; padding: 0; border: 0; background: none; cursor: zoom-in; overflow: hidden; }
+  .ph-btn .ph { margin: 0 !important; transition: transform .8s var(--ease-out); }
+  .ph-btn:hover .ph { transform: scale(1.04); }
+  .count { position: absolute; right: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 999px;
+    font-size: 12.5px; background: rgb(255 255 255 / .92); color: var(--navy); box-shadow: 0 4px 14px rgb(0 0 0 / .15); }
+  .count :global(svg) { width: 11px; height: 11px; }
+  .rv { width: 100vw; height: 100vh; max-width: none; max-height: none; margin: 0; border: 0; padding: 0; background: rgb(20 22 48 / .96); color: #fff; }
+  .rv[open] { display: grid; place-items: center; }
+  .rv::backdrop { background: transparent; }
+  .rv figure { margin: 0; display: flex; flex-direction: column; gap: 14px; align-items: center; }
+  .rv :global(.rv-slot img) { max-width: 86vw; max-height: 78vh; border-radius: 10px; object-fit: contain; }
+  .rv figcaption { display: flex; gap: 14px; align-items: baseline; flex-wrap: wrap; justify-content: center; }
+  .rv-name { font-family: var(--font-head); font-size: 20px; }
+  .rv-k { font-size: 13px; opacity: .6; }
+  .rv figcaption .t-small { color: rgb(255 255 255 / .78); }
+  .rv-close { position: absolute; top: 24px; right: 24px; }
+  .rv-nav { position: absolute; top: 50%; translate: 0 -50%; }
+  .rv-nav.prev { left: 24px; } .rv-nav.next { right: 24px; }
+  .rv.single .rv-nav, .rv.single .rv-k { display: none; }
   .room .ph { margin: 0 -28px 6px; width: calc(100% + 56px); max-width: none; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
   .room .n { margin-top: -30px; position: relative; box-shadow: 0 0 0 4px var(--rust-deep); }
   @media (max-width: 1000px) { .drawings { grid-template-columns: 1fr 1fr; } .wide { grid-column: 1 / -1; } .track { grid-auto-columns: calc((100% - 16px) / 2); } }
