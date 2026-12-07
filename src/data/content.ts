@@ -49,10 +49,8 @@ export const hero = {
   photos: [
     { src: '/images/estate.jpg', alt: 'The house, its lawn and the lake from above' },
     { src: '/images/house-front.jpg', alt: 'The front of the Victorian house through the larch branches' },
-    { src: '/images/library.jpg', alt: 'The Library: walls of books, a red leather sofa and guitars' },
-    { src: '/images/rs-window-desk.jpg', alt: 'The Red Squirrel Room, with its roll-top writing desk' },
-    { src: '/images/hall-lounge.jpg', alt: 'The Hall, with a green Chesterfield at the foot of the stairs' },
-    { src: '/images/gr-twin.jpg', alt: 'The Garden Room in soft blue' },
+    { src: '/images/bay-window.jpg', alt: 'The bay window, looking out over the garden' },
+    { src: '/images/bedroom-desk.jpg', alt: 'A bedroom under the eaves with a roll-top writing desk' },
   ],
 };
 
@@ -102,17 +100,15 @@ export const gallery = {
   title: 'a look inside',
   intro: 'Photos of the house, its rooms and the estate around it.',
   lead: 'A Victorian house with the estate in every window.',
-  body: 'Rooms to sleep and write in, a bay window to read in, instruments to play and a table to gather round.',
+  body: 'A welcome on the bed, tea in the afternoon, instruments to play and a table to gather round.',
   photos: [
-    { src: '/images/window-seat.jpg', caption: 'a window seat over the garden', tag: 'reading' },
     { src: '/images/bedroom-welcome.jpg', caption: 'a welcome box on the bed', tag: 'rooms' },
-    { src: '/images/bedroom-desk.jpg', caption: 'a writing desk under the eaves', tag: 'rooms' },
     { src: '/images/afternoon-tea.jpg', caption: 'afternoon tea', tag: 'food' },
-    { src: '/images/instruments.jpg', caption: 'an oud and two guitars', tag: 'music' },
-    { src: '/images/bay-window.jpg', caption: 'the bay window', tag: 'living' },
-    { src: '/images/supper.jpg', caption: 'prawns and rice for supper', tag: 'food' },
     { src: '/images/entrance.jpg', caption: 'the stone entrance porch', tag: 'the house' },
+    { src: '/images/instruments.jpg', caption: 'an oud and two guitars', tag: 'music' },
+    { src: '/images/supper.jpg', caption: 'prawns and rice for supper', tag: 'food' },
     { src: '/images/grill-hut.jpg', caption: 'the grill hut in the garden', tag: 'outdoors' },
+    { src: '/images/window-seat.jpg', caption: 'a window seat over the garden', tag: 'reading' },
   ],
 };
 
