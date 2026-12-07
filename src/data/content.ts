@@ -24,7 +24,7 @@ export const nav = [
   { label: 'Reviews', href: '#guests' },
 ];
 export const navMore = [
-  { label: 'The Plan', href: '#plan' },
+  { label: 'The Rooms', href: '#plan' },
   { label: 'Nearby', href: '#nearby' },
   { label: 'Good to Know', href: '#know' },
   { label: 'Pricing & Contact', href: '#book' },
@@ -78,9 +78,9 @@ export const house = {
 };
 
 export const plan = {
-  title: ['how the house', 'is laid out'],
+  title: ['Feel safe,', 'feel you'],
   intro:
-    '140 m², one level. A suite at each end, one long room between, and a deck the full length. A carport at the top of the drive, and a sauna down the path.',
+    'Two guest rooms, each with its own private bathroom, and shared rooms to read, write and gather in.',
   drawings: [
     { caption: 'the house · 140 m²', wide: true },
     { caption: 'carport · 2 cars, EV charger' },
@@ -234,7 +234,7 @@ export const closer = {
 };
 
 export const footer = {
-  house: [['the house', '#house'], ['the plan', '#plan'], ['gallery', '#gallery'], ['amenities', '#amenities'], ['location', '#location'], ['good to know', '#know']],
+  house: [['the house', '#house'], ['the rooms', '#plan'], ['gallery', '#gallery'], ['amenities', '#amenities'], ['location', '#location'], ['good to know', '#know']],
   socials: [['Airbnb', 'https://www.airbnb.com/'], ['Instagram', 'https://www.instagram.com/']],
   gettingHere: ['40 min from Hobart', '55 min from Hobart Airport', 'Last 2 km on gravel'],
   photo: '/images/path.jpg',

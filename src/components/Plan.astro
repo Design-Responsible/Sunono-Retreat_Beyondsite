@@ -7,38 +7,10 @@ import Icon from './Icon.astro';
   <div class="wrap">
     <div class="head-row">
       <div class="section-head">
-        <SectionLabel n="02" label="the plan" />
+        <SectionLabel n="02" label="the rooms" />
         <h2 class="t-headline" data-reveal>{plan.title[0]}<br />{plan.title[1]}</h2>
       </div>
       <p class="t-body-l intro" data-reveal>{plan.intro}</p>
-    </div>
-
-    <div class="drawings">
-      {plan.drawings.map((d, i) => (
-        <figure class={`drawing ${d.wide ? 'wide' : ''}`} data-reveal style={`--d:${i * 0.08}s`}>
-          <div class="sheet">
-            <!-- Placeholder line drawing; swap for the real plan (SVG or PNG) -->
-            <svg viewBox={d.wide ? '0 0 600 260' : '0 0 300 260'} aria-label={`Plan placeholder: ${d.caption}`} role="img">
-              {d.wide ? (
-                <g>
-                  <rect x="20" y="40" width="560" height="140" />
-                  <line x1="140" y1="40" x2="140" y2="180" /><line x1="460" y1="40" x2="460" y2="180" />
-                  <line x1="140" y1="110" x2="200" y2="110" /><line x1="400" y1="110" x2="460" y2="110" />
-                  <rect class="soft" x="20" y="180" width="560" height="50" />
-                  {[[80, 110, 1], [170, 75, 2], [300, 110, 3], [300, 160, 4], [420, 75, 5], [520, 205, 6]].map(([x, y, n]) => <g class="num"><circle cx={x} cy={y} r="11" /><text x={x} y={+y + 4}>{n}</text></g>)}
-                </g>
-              ) : (
-                <g>
-                  <rect x="40" y="40" width="220" height="180" />
-                  <line x1="150" y1="40" x2="150" y2="220" class="dash" />
-                  <g class="num"><circle cx="150" cy="130" r="11" /><text x="150" y="134">{i === 1 ? 7 : 8}</text></g>
-                </g>
-              )}
-            </svg>
-          </div>
-          <figcaption class="t-caption">{d.caption}</figcaption>
-        </figure>
-      ))}
     </div>
 
     <div class="rooms" data-carousel>
@@ -86,7 +58,7 @@ import Icon from './Icon.astro';
   svg .dash { stroke-dasharray: 3 6; opacity: .5; }
   svg .num circle { fill: var(--cream); stroke: none; }
   svg .num text { fill: var(--rust); stroke: none; font: 500 11px var(--font); text-anchor: middle; }
-  .rooms { margin-top: clamp(64px, 8vw, 110px); }
+  .rooms { margin-top: clamp(40px, 5vw, 72px); }
   .rooms-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
   .lab { color: var(--cream-muted); }
   .arrows { display: flex; gap: 8px; }
