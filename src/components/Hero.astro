@@ -101,7 +101,6 @@ const SLATS = 12;
   .bars { display: flex; gap: 6px; align-self: center; }
   .bar { width: 44px; height: 2px; background: rgb(239 230 211 / .22); border-radius: 2px; overflow: hidden; }
   .bar i { display: block; height: 100%; background: var(--cream); transform: scaleX(0); transform-origin: left; }
-  @media (min-width: 1100px) { .content > .bars { position: absolute; right: calc(max(0px, (100vw - var(--max)) / 2) + var(--pad)); bottom: 104px; } }
   @media (min-width: 701px) and (max-width: 1099px) { .content > .bars { grid-column: 1 / -1; order: -1; } }
   /* side card: right of the headline, over the trees */
   @media (min-width: 1100px) {
@@ -120,7 +119,8 @@ const SLATS = 12;
     .g { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-between; }
     .go { grid-column: 1 / -1; height: 54px; margin: 6px 0 0; }
     .note { position: static; grid-column: 1 / -1; text-align: center; color: rgb(40 47 100 / .6); font-size: 12.5px; margin-top: 2px; }
-    .content > .bars { bottom: auto; top: -36px; }
+    .content > .bars { position: static; grid-column: 2; grid-row: 3; display: flex; gap: 6px; margin-top: 2px; }
+    .content > .bars .bar { flex: 1; width: auto; height: 3px; }
   }
   /* iPad portrait: bigger bar */
   @media (min-width: 701px) and (max-width: 1099px) {
