@@ -164,16 +164,20 @@ export const location = {
 
 export const guestbook = {
   title: 'from the guestbook',
-  score: '4.98',
-  link: 'Read all 96 reviews on Airbnb',
-  ratings: [['Cleanliness', '5.0'], ['Accuracy', '4.9'], ['Check-in', '5.0'], ['Communication', '5.0'], ['Location', '4.9'], ['Value', '4.8']],
+  // Real figures and reviews from Feda's Airbnb listings (read 10 Dec 2026). Quotes are verbatim; "…" marks a cut.
+  score: '4.89',
+  scoreNote: 'across 64 reviews of Feda’s stays',
+  link: 'Read the reviews on Airbnb',
+  linkUrl: 'https://www.airbnb.co.in/rooms/1436396065420221652/reviews',
+  ratingsTitle: 'By room',
+  ratings: [['The Red Squirrel Room · 7 reviews', '5.0'], ['The Garden Room · 21 reviews', '4.81'], ['Communication, both rooms', '5.0'], ['Cleanliness, both rooms', '4.9']],
   reviews: [
-    ['Like sleeping inside the forest. We didn’t want to leave. The bed faces the trees, and we woke to birdsong every morning.', 'Lily', 'Mar 2026'],
-    ['The outdoor bath in the rain is something we will talk about for years. The house is warm, quiet and spotless.', 'Marcus', 'Jan 2026'],
-    ['Thoughtful in every detail. Tom’s list of walks shaped our whole trip, and the fresh bread on the first morning was a lovely touch.', 'Priya & Sam', 'Nov 2025'],
-    ['Quiet, warm and beautifully made. We lit the fire every evening and read for hours. The perfect place to slow down.', 'Hannah', 'Aug 2025'],
-    ['Two couples, two suites at opposite ends — exactly what we needed. Long dinners at the big table were the best part.', 'Jo & friends', 'Jun 2025'],
-    ['Woke to pademelons on the deck and mist in the gully. Magic. The drive in is easy, yet the house feels miles from anywhere.', 'Daniel', 'May 2025'],
+    ['My stay in the squirrel room was magical! Gorgeous furnishings and fantastic and charming bathroom attached. I loved walking the grounds and relaxing in the amazing common room.', 'Kelly', 'Sep 2026', 5],
+    ['Feda was the most attentive, kind and interesting host. … She managed to turn this grand old house into an authentic, charming, beautiful home with a touch of exotic!', 'Heidi', 'Nov 2026', 5],
+    ['What a beautiful place! It felt straight out of a Jane Austen novel! Images are true to the house.', 'Sara', 'Sep 2026', 5],
+    ['I went there to focus on some work and found a haven of tranquility. … Do book dinner if you can - it was delicious.', 'Tartan', 'Jan 2026', 5],
+    ['It was all beautifully furnished, with thoughtfulness, care and attention to detail. My wife and I enjoyed our time here thoroughly - and hope we will be able to come back soon!', 'Mark', 'Sep 2026', 5],
+    ['It’s the perfect private, tranquil retreat if you want time away from the busyness of life.', 'Elvis', 'Sep 2026', 5],
   ],
   host: {
     title: 'a note from the host',

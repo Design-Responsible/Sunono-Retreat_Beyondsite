@@ -12,19 +12,20 @@ import Icon from './Icon.astro';
       </div>
       <div class="score" data-reveal>
         <p><span class="num">{g.score}</span> <span class="stars">★★★★★</span></p>
-        <a class="link" href="https://www.airbnb.com/" target="_blank" rel="noopener">{g.link} <Icon name="arrow" class="arrow" /></a>
+        <p class="t-small note">{g.scoreNote}</p>
+        <a class="link" href={g.linkUrl} target="_blank" rel="noopener">{g.link} <Icon name="arrow" class="arrow" /></a>
       </div>
     </div>
   </div>
 
   <div class="rail" aria-label="Ratings and reviews">
     <article class="card ratings" data-reveal>
-      <p class="t-label">Ratings</p>
+      <p class="t-label">{g.ratingsTitle}</p>
       {g.ratings.map(([k, v]) => <div class="rt"><p>{k}</p><p>{v}</p></div>)}
     </article>
-    {g.reviews.map(([q, who, when], i) => (
+    {g.reviews.map(([q, who, when, stars], i) => (
       <article class="card review" data-reveal style={`--d:${Math.min(i + 1, 4) * 0.07}s`}>
-        <p class="stars">★★★★★</p>
+        <p class="stars" aria-label={`${stars} out of 5 stars`}>{'★'.repeat(stars as number)}</p>
         <p class="q">{q}</p>
         <p class="by"><span>{who}</span> <time class="t-label">{when}</time></p>
       </article>
@@ -79,4 +80,5 @@ import Icon from './Icon.astro';
   .badges { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
   @media (max-width: 900px) { .host-row { flex-direction: column; } .badges { align-items: flex-start; } .who { flex-direction: column; } .score { align-items: flex-start; text-align: left; } .rail { grid-auto-columns: 82%; } }
   .who img[src$='.png'] { object-fit: contain; background: #fff; padding: 24px; box-sizing: border-box; }
+  .note { opacity: .8; margin: 2px 0 8px; }
 </style>
