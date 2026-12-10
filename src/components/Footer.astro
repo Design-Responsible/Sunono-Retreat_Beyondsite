@@ -13,6 +13,7 @@ const base = Astro.url.pathname === '/' ? '' : '/';
         <p class="addr">{site.address[0]}<br />{site.address[1]}</p>
         <a class="sm" href={`mailto:${site.email}`}>{site.email}</a>
         <a class="sm" href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a>
+        <a class="sm" href={site.whatsapp} target="_blank" rel="noopener">WhatsApp</a>
         <a class="btn btn-cream cta" href={`${base}#book`}>Check availability <Icon name="arrow" class="arrow" /></a>
       </div>
       <div class="col"><p class="t-label h">The house</p>{footer.house.map(([l, h]) => <a class="sm" href={`${base}${h}`}>{l}</a>)}</div>

@@ -13,7 +13,7 @@ import Icon from './Icon.astro';
           <p class="t-body-l intro" data-reveal>{book.intro}</p>
         </div>
         <div class="host" data-reveal>
-          <img src={guestbook.host.photo} alt="Tom, the host" loading="lazy" />
+          <img src={guestbook.host.photo} alt="Feda Shtia, the host" loading="lazy" />
           <div><p>{book.host[0]}</p><p class="t-label">{book.host[1]}</p></div>
         </div>
         <div class="pills" data-reveal>{book.pills.map((p) => <p class="pill">{p}</p>)}</div>
@@ -43,14 +43,14 @@ import Icon from './Icon.astro';
         <a class="btn btn-cream wide" data-airbnb href="https://www.airbnb.com/" target="_blank" rel="noopener">Check availability on Airbnb <Icon name="arrow" class="arrow" /></a>
       </form>
 
-      <form id="ask-tom" class="ask" aria-label="Ask Tom" data-reveal style="--d:.1s" onsubmit="event.preventDefault(); this.querySelector('[data-sent]').hidden=false;">
-        <p class="t-label soft">Ask Tom</p>
+      <form id="ask-tom" class="ask" aria-label="Ask Feda" data-reveal style="--d:.1s" onsubmit="event.preventDefault(); this.querySelector('[data-sent]').hidden=false;">
+        <p class="t-label soft">Ask Feda</p>
         <p class="t-title">a question first?</p>
         <p class="t-small soft">About your dates</p>
         <label class="field"><span class="t-label">Name</span><input name="name" placeholder="Your name" autocomplete="name" required /></label>
         <label class="field"><span class="t-label">Email</span><input name="email" type="email" placeholder="you@example.com" autocomplete="email" required /></label>
-        <label class="field grow"><span class="t-label">Message</span><textarea name="message" rows="4" placeholder="Anything Tom should know?"></textarea></label>
-        <button class="btn btn-dark wide" type="submit">Send to Tom <Icon name="arrow" class="arrow" /></button>
+        <label class="field grow"><span class="t-label">Message</span><textarea name="message" rows="4" placeholder="Anything Feda should know?"></textarea></label>
+        <button class="btn btn-dark wide" type="submit">Send to Feda <Icon name="arrow" class="arrow" /></button>
         <p class="t-small soft" data-sent hidden>Thanks. (Demo form: not connected yet.)</p>
       </form>
     </div>
@@ -113,4 +113,5 @@ import Icon from './Icon.astro';
   .slot.on .cap { opacity: 1; }
   @media (max-width: 1180px) { .grid { grid-template-columns: 1fr 1fr; } .left { grid-column: 1 / -1; padding: 0 0 32px; } }
   @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } .day { flex-direction: column; height: 680px; } }
+  .host img[src$='.png'] { object-fit: contain; background: #fff; padding: 10px; box-sizing: border-box; }
 </style>

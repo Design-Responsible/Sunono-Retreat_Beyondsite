@@ -9,8 +9,9 @@
 export const site = {
   name: 'sunono', // footer giant name; header uses the logo image
   cta: 'Experience with us', // header button
-  email: 'stay@understorey.example',
-  phone: '+61 400 000 000',
+  email: 'feda@sunono.scot',
+  phone: '+44 7379 842287',
+  whatsapp: 'https://wa.me/447379842287',
   address: ['Fossoway Lodge', 'Fossoway, Carnbo, Kinross'],
   mapUrl: 'https://www.google.com/maps/search/?api=1&query=Fossoway+Lodge+Fossoway+Kinross',
   priceFrom: 'from $420 / night',
@@ -29,7 +30,7 @@ export const navMore = [
   { label: 'Good to Know', href: '#know' },
   { label: 'Pricing & Contact', href: '#book' },
   { label: 'More Photos', href: '/gallery' },
-  { label: 'Message Tom', href: '#ask-tom' },
+  { label: 'Message Feda', href: '#ask-tom' },
 ];
 
 export const hero = {
@@ -176,11 +177,12 @@ export const guestbook = {
   ],
   host: {
     title: 'a note from the host',
-    quote: '“I grew up in the Huon Valley, and this is my favourite corner of it. The walks are better than any guidebook says, and the bath is best when it rains. I live nearby if you need anything.”',
-    name: 'Tom Green',
-    photo: '/images/trees.jpg',
-    pills: ['Superhost', 'Hosting since 2021', 'Replies within an hour'],
-    cta: 'Message Tom',
+    // Quote is the retreat's own words from the sunono.scot landing page. Photo: brand mark until a portrait arrives.
+    quote: '“Your local guide, your chef or your first reader. We can be any or all of these.”',
+    name: 'Feda Shtia',
+    photo: '/brand/mark.png',
+    pills: ['feda@sunono.scot', 'WhatsApp +44 7379 842287'],
+    cta: 'Message Feda',
   },
 };
 
@@ -194,7 +196,7 @@ export const know = {
   askLine: 'Something we haven’t covered?',
   faq: [
     ['Is the road suitable for any car?', 'Yes. The last two kilometres are well-kept gravel; take it slowly after heavy rain.'],
-    ['Can we arrive early or leave late?', 'Often, if no one is arriving that day. Ask Tom a few days before.'],
+    ['Can we arrive early or leave late?', 'Often, if no one is arriving that day. Ask Feda a few days before.'],
     ['Will we see wildlife?', 'Most evenings: pademelons on the lawn, wombats on the drive, and birds all day.'],
     ['Is there mobile reception?', 'Patchy in the gully, good at the top of the drive. The wi-fi is fast throughout.'],
     ['Where is the nearest supermarket?', 'Huonville, fifteen minutes away.'],
@@ -206,8 +208,8 @@ export const know = {
 
 export const book = {
   title: 'stay a while',
-  intro: 'Pick your dates and guests for an estimate. Questions first? Ask Tom.',
-  host: ['Tom · Superhost', 'Replies within an hour'],
+  intro: 'Pick your dates and guests for an estimate. Questions first? Ask Feda.',
+  host: ['Feda Shtia · your host', 'WhatsApp +44 7379 842287'],
   pills: ['from $420 / night', '2 nights minimum', 'up to 4 guests', 'Free cancellation to 14 days'],
   price: 420,
   fees: [['Cleaning', 95], ['Linen and towels', 30], ['Firewood', 45]],
@@ -231,7 +233,7 @@ export const closer = {
 
 export const footer = {
   house: [['the house', '#house'], ['the rooms', '#plan'], ['gallery', '#gallery'], ['amenities', '#amenities'], ['location', '#location'], ['good to know', '#know']],
-  socials: [['Airbnb', 'https://www.airbnb.com/'], ['Instagram', 'https://www.instagram.com/']],
+  socials: [['Instagram', 'https://www.instagram.com/sunono.retreat/'], ['Facebook', 'https://www.facebook.com/profile.php?id=61596677361354']],
   gettingHere: ['40 min from Hobart', '55 min from Hobart Airport', 'Last 2 km on gravel'],
   photo: '/images/path.jpg',
 };
