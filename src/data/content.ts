@@ -12,7 +12,7 @@ export const site = {
   email: 'feda@sunono.scot',
   phone: '+44 7379 842287',
   whatsapp: 'https://wa.me/447379842287',
-  address: ['Fossoway Lodge', 'Fossoway, Carnbo, Kinross'],
+  address: ['Fossoway Lodge, Carnbo', 'Kinross KY13 0PD'],
   mapUrl: 'https://www.google.com/maps/search/?api=1&query=Fossoway+Lodge+Fossoway+Kinross',
   priceFrom: 'from $420 / night',
 };
@@ -239,7 +239,7 @@ export const closer = {
 export const footer = {
   house: [['the house', '#house'], ['the rooms', '#plan'], ['gallery', '#gallery'], ['amenities', '#amenities'], ['location', '#location'], ['good to know', '#know']],
   socials: [['Instagram', 'https://www.instagram.com/sunono.retreat/'], ['Facebook', 'https://www.facebook.com/profile.php?id=61596677361354']],
-  // Straight-line miles from Fossoway Lodge (OS NO 0155 0194), rounded.
-  gettingHere: ['23 mi from Edinburgh', '20 mi from Edinburgh Airport', '35 mi from Glasgow', 'As the crow flies'],
+  // Google Maps driving times to KY13 0PD, checked 10 Dec 2026 (Edinburgh 53 min, Airport 37 min, Glasgow 54 min), rounded up.
+  gettingHere: ['About 40 min from Edinburgh Airport', 'About 55 min from Edinburgh', 'About 55 min from Glasgow', 'By car, via the M90 or M80'],
   photo: '/images/path.jpg',
 };
