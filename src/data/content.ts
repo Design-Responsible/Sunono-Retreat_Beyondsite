@@ -101,13 +101,12 @@ export const gallery = {
   title: 'a look inside',
   intro: 'Photos of the house, its rooms and the estate around it.',
   lead: 'A Victorian house with the estate in every window.',
-  body: 'A welcome on the bed, tea in the afternoon, instruments to play and a table to gather round.',
+  body: 'A welcome on the bed, tea in the afternoon, instruments to play and a seat by the window.',
   photos: [
     { src: '/images/bedroom-welcome.jpg', caption: 'a welcome box on the bed', tag: 'rooms' },
     { src: '/images/afternoon-tea.jpg', caption: 'afternoon tea', tag: 'food' },
     { src: '/images/entrance.jpg', caption: 'the stone entrance porch', tag: 'the house' },
     { src: '/images/instruments.jpg', caption: 'an oud and two guitars', tag: 'music' },
-    { src: '/images/supper.jpg', caption: 'prawns and rice for supper', tag: 'food' },
     { src: '/images/grill-hut.jpg', caption: 'the grill hut in the garden', tag: 'outdoors' },
     { src: '/images/window-seat.jpg', caption: 'a window seat over the garden', tag: 'reading' },
   ],
@@ -118,7 +117,7 @@ export const amenities = {
   title: ['everything you need,', 'then the estate'],
   intro: 'Five groups, one tap each. Meals are home-cooked and served at the drawing-room table, whenever you would like them.',
   groups: [
-    { name: 'Dining', photo: '/images/lawn.jpg', items: [['Breakfast', '£15 per person'], ['Lunch', '£20 · soups, cheeses, sandwiches, salads'], ['Evening meal', '£30 · pastas, steaks, tagines, salmon'], ['Served in', 'the drawing room'], ['Tea & coffee', 'always on'], ['Mini fridge', 'for your own things']] },
+    { name: 'Dining', photo: '/images/supper.jpg', items: [['Breakfast', '£15 per person'], ['Lunch', '£20 · soups, cheeses, sandwiches, salads'], ['Evening meal', '£30 · pastas, steaks, tagines, salmon'], ['Served in', 'the drawing room'], ['Tea & coffee', 'always on'], ['Mini fridge', 'for your own things']] },
     { name: 'Rooms', photo: '/images/wing.jpg', items: [['Private bathroom', 'with each room'], ['King bed', 'the Red Squirrel Room'], ['Twins or super king', 'the Garden Room, 24 h notice'], ['Roll-top bath', 'the Squirrel’s Bath'], ['Lock', 'on every bedroom door'], ['Cot', 'on request']] },
     { name: 'Shared', photo: '/images/house.jpg', items: [['The drawing room', 'to read, talk and eat'], ['Indoor fireplace', ''], ['Desks to work at', 'and fast wi-fi'], ['The Room of Requirements', 'heaters, fans, iron, towels, bedding, toiletries'], ['Instruments', 'oud and guitars']] },
     { name: 'Outdoors', photo: '/images/garden.jpg', items: [['Private lake', 'in the grounds'], ['15-hectare estate', 'secluded and quiet'], ['Private back garden', ''], ['BBQ hut', '£50 for 2 hours, firewood and set-up included'], ['Book the hut', 'in advance, retreat guests only']] },

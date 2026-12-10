@@ -45,7 +45,7 @@ const Tile = (i: number) => p[i];
             </button>
           ))}
           <a class="tile all" href="/gallery" data-reveal style="--d:.18s">
-            <img src={Tile(6).src} alt="" loading="lazy" />
+            {Tile(6) && <img src={Tile(6).src} alt="" loading="lazy" />}
             <span class="all-pill t-label">all photos <Icon name="arrow" class="arrow" /></span>
           </a>
         </div>
@@ -83,7 +83,7 @@ const Tile = (i: number) => p[i];
     background: linear-gradient(0deg, rgb(13 12 10 / .7), rgb(13 12 10 / 0)); font-size: 15px; opacity: 0; transform: translateY(8px); transition: opacity .4s, transform .5s var(--ease); }
   .cap em { font-style: normal; color: var(--cream-muted); font-size: 11px; }
   .tile:hover .cap, .tile:focus-visible .cap { opacity: 1; transform: none; }
-  .all { display: grid; place-items: center; }
+  .all { display: grid; place-items: center; background: #282f64; color: #fff; }
   .all img { position: absolute; inset: 0; filter: brightness(.55); }
   .all-pill { position: relative; display: inline-flex; gap: 10px; align-items: center; padding: 10px 16px; border-radius: 999px; background: rgb(13 12 10 / .6); border: 1px solid var(--glass-line); }
   .all-pill :global(.arrow) { width: 14px; height: 14px; }
