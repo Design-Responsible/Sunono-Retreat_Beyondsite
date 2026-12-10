@@ -113,15 +113,16 @@ export const gallery = {
   ],
 };
 
+// Facts from Feda's two Airbnb listings (Red Squirrel Room, Garden Room), read 10 Dec 2026.
 export const amenities = {
-  title: ['everything you need,', 'then the forest'],
-  intro: 'Five groups, one tap each. Linen, firewood and breakfast basics are waiting when you arrive.',
+  title: ['everything you need,', 'then the estate'],
+  intro: 'Five groups, one tap each. Meals are home-cooked and served at the drawing-room table, whenever you would like them.',
   groups: [
-    { name: 'Bathing', photo: '/images/lake.jpg', items: [['Outdoor stone bath', 'on the deck'], ['Two ensuites', 'rain showers'], ['Heated floors', 'both bathrooms'], ['Robes & slippers', 'for four'], ['Local soaps', 'from the valley'], ['Hair dryer', 'in each ensuite']] },
-    { name: 'Kitchen', photo: '/images/lawn.jpg', items: [['Induction & oven', 'full size'], ['Espresso machine', 'local beans'], ['Dishwasher', ''], ['Breakfast basics', 'on arrival'], ['Blackwood island', 'seats four'], ['Wine glasses', 'and a corkscrew']] },
-    { name: 'Comfort', photo: '/images/wing.jpg', items: [['Suspended fireplace', 'wood supplied'], ['Record player', 'and vinyl'], ['Linen bedding', 'queen beds'], ['Blackout blinds', 'both suites'], ['Underfloor heating', 'throughout'], ['Books & games', 'on the shelf']] },
-    { name: 'Outdoors', photo: '/images/garden.jpg', items: [['Full-length deck', 'over the gully'], ['Wood-fired sauna', 'down the path'], ['Cold plunge', 'and outdoor shower'], ['Fire pit', 'with seating'], ['Creek walk', 'from the door']] },
-    { name: 'Practical', photo: '/images/house.jpg', items: [['Fast wi-fi', 'throughout'], ['EV charger', 'in the carport'], ['Washer & dryer', ''], ['Keypad entry', 'self check-in'], ['Iron & board', ''], ['First-aid kit', 'in the laundry']] },
+    { name: 'Dining', photo: '/images/lawn.jpg', items: [['Breakfast', '£15 per person'], ['Lunch', '£20 · soups, cheeses, sandwiches, salads'], ['Evening meal', '£30 · pastas, steaks, tagines, salmon'], ['Served in', 'the drawing room'], ['Tea & coffee', 'always on'], ['Mini fridge', 'for your own things']] },
+    { name: 'Rooms', photo: '/images/wing.jpg', items: [['Private bathroom', 'with each room'], ['King bed', 'the Red Squirrel Room'], ['Twins or super king', 'the Garden Room, 24 h notice'], ['Roll-top bath', 'the Squirrel’s Bath'], ['Lock', 'on every bedroom door'], ['Cot', 'on request']] },
+    { name: 'Shared', photo: '/images/house.jpg', items: [['The drawing room', 'to read, talk and eat'], ['Indoor fireplace', ''], ['Desks to work at', 'and fast wi-fi'], ['The Room of Requirements', 'heaters, fans, iron, towels, bedding, toiletries'], ['Instruments', 'oud and guitars']] },
+    { name: 'Outdoors', photo: '/images/garden.jpg', items: [['Private lake', 'in the grounds'], ['15-hectare estate', 'secluded and quiet'], ['Private back garden', ''], ['BBQ hut', '£50 for 2 hours, firewood and set-up included'], ['Book the hut', 'in advance, retreat guests only']] },
+    { name: 'Practical', photo: '/images/lake.jpg', items: [['Free parking', 'on site'], ['Wi-fi', 'throughout'], ['No smoking', 'or alcohol on the premises'], ['Security cameras', 'outside only'], ['Iron & board', 'in the Room of Requirements']] },
   ],
 };
 
@@ -193,20 +194,20 @@ export const guestbook = {
 export const know = {
   title: 'before you arrive',
   cards: [
-    ['Arriving', ['From 15:00,', 'out by 10:00'], 'Self check-in with a keypad, so arrive when it suits you.'],
-    ['House rules', ['No smoking,', 'parties or pets'], 'The pets rule protects the pademelons and wombats that live here.'],
-    ['Cancellation', ['Free until', '14 days before'], 'Cancel up to two weeks before arrival for a full refund.'],
+    ['Arriving', ['By car is easiest,', 'parking is free'], 'The exact address comes with your booking. Coming without a car? Book a taxi ahead, the house is rural.'],
+    ['House rules', ['No smoking,', 'no alcohol'], 'To keep the house healthy and focused for everyone who stays.'],
+    ['Meals', ['Breakfast £15,', 'dinner £30'], 'Per person, home-cooked and served in the drawing room. Lunch is £20.'],
   ],
   askLine: 'Something we haven’t covered?',
   faq: [
-    ['Is the road suitable for any car?', 'Yes. The last two kilometres are well-kept gravel; take it slowly after heavy rain.'],
-    ['Can we arrive early or leave late?', 'Often, if no one is arriving that day. Ask Feda a few days before.'],
-    ['Will we see wildlife?', 'Most evenings: pademelons on the lawn, wombats on the drive, and birds all day.'],
-    ['Is there mobile reception?', 'Patchy in the gully, good at the top of the drive. The wi-fi is fast throughout.'],
-    ['Where is the nearest supermarket?', 'Huonville, fifteen minutes away.'],
-    ['Is the outdoor bath private?', 'Completely. It faces the forest, with no neighbours in sight.'],
-    ['Is the house warm in winter?', 'Very. Underfloor heating throughout, and the fire.'],
-    ['Can we bring children?', 'Yes. The deck has rails, but the bath and the creek need watching.'],
+    ['Can we eat at the house?', 'Yes. Breakfast is £15, lunch £20 and an evening meal £30 per person. Let Feda know ahead so she can plan.'],
+    ['What is the BBQ hut?', 'A Scandinavian-style hut in the grounds for cosy dinners, writing by firelight or stargazing with tea. £50 for two hours, with firewood and set-up included. Book in advance.'],
+    ['Twin beds or a super king?', 'The Garden Room can be either. Tell Feda at least 24 hours before you arrive.'],
+    ['Is there somewhere to work?', 'Yes. There are desks to work at and wi-fi throughout the house.'],
+    ['Can we smoke or drink?', 'No. Smoking and alcohol are not allowed anywhere on the premises.'],
+    ['Can we bring a baby?', 'Yes. A cot is available on request.'],
+    ['What is the Room of Requirements?', 'A room of extras: electric heaters, fans, an iron and board, towels, bedding and toiletries.'],
+    ['Will we see wildlife?', 'Keep an eye out in the grounds. Guests have spotted red squirrels on their way out.'],
   ],
 };
 
@@ -238,6 +239,7 @@ export const closer = {
 export const footer = {
   house: [['the house', '#house'], ['the rooms', '#plan'], ['gallery', '#gallery'], ['amenities', '#amenities'], ['location', '#location'], ['good to know', '#know']],
   socials: [['Instagram', 'https://www.instagram.com/sunono.retreat/'], ['Facebook', 'https://www.facebook.com/profile.php?id=61596677361354']],
-  gettingHere: ['40 min from Hobart', '55 min from Hobart Airport', 'Last 2 km on gravel'],
+  // Straight-line miles from Fossoway Lodge (OS NO 0155 0194), rounded.
+  gettingHere: ['23 mi from Edinburgh', '20 mi from Edinburgh Airport', '35 mi from Glasgow', 'As the crow flies'],
   photo: '/images/path.jpg',
 };
