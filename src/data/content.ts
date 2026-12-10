@@ -194,7 +194,7 @@ export const guestbook = {
 export const know = {
   title: 'before you arrive',
   cards: [
-    ['Arriving', ['By car is easiest,', 'parking is free'], 'The exact address comes with your booking. Coming without a car? Book a taxi ahead, the house is rural.'],
+    ['Arriving', ['From 3 pm,', 'out by 10 am'], 'Self check-in with a lockbox, and free parking on site. Coming without a car? Book a taxi ahead, the house is rural.'],
     ['House rules', ['No smoking,', 'no alcohol'], 'To keep the house healthy and focused for everyone who stays.'],
     ['Meals', ['Breakfast £15,', 'dinner £30'], 'Per person, home-cooked and served in the drawing room. Lunch is £20.'],
   ],
