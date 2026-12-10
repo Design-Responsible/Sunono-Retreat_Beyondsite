@@ -23,7 +23,7 @@ import SectionLabel from './SectionLabel.astro';
     ))}
   </div>
   <div class="photos" aria-hidden="true">
-    {amenities.groups.map((g, i) => <img src={g.photo} alt="" loading="lazy" class={i === 0 ? 'on' : ''} data-photo={i} />)}
+    {amenities.groups.map((g, i) => <img src={g.photo} alt="" style={g.pos ? `object-position:${g.pos}` : undefined} loading="lazy" class={i === 0 ? 'on' : ''} data-photo={i} />)}
   </div>
 </section>
 
