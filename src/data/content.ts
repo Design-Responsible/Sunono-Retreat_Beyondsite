@@ -13,7 +13,7 @@ export const site = {
   phone: '+44 7379 842287',
   whatsapp: 'https://wa.me/447379842287',
   address: ['Fossoway Lodge, Carnbo', 'Kinross KY13 0PD'],
-  mapUrl: 'https://www.google.com/maps/search/?api=1&query=Fossoway+Lodge+Fossoway+Kinross',
+  mapUrl: 'https://www.google.com/maps/search/?api=1&query=Fossoway+Lodge+Carnbo+Kinross+KY13+0PD',
   priceFrom: 'from $420 / night',
 };
 
@@ -131,7 +131,7 @@ export const location = {
   // Distances are straight-line from Fossoway Lodge (OS grid NO 0155 0194), rounded.
   // Gleneagles and St Andrews from the Fossoway estate listing. Check before launch.
   intro: 'Fossoway Lodge sits on the southern edge of the Ochil Hills, between Kinross and the Hillfoots villages. Here are a few of the best finds nearby, nearest first. Distances are approximate, as the crow flies.',
-  mapUrl: 'https://www.google.com/maps/search/?api=1&query=Fossoway+Lodge+Fossoway+Kinross',
+  mapUrl: 'https://www.google.com/maps/search/?api=1&query=Fossoway+Lodge+Carnbo+Kinross+KY13+0PD',
   stops: [
     ['start', 'Sunono Retreat', 'Fossoway Lodge. Start here.'],
     ['1 mile', 'The Inn at Muckhart', 'An early 18th-century coaching inn at Pool of Muckhart, just to the west.'],
