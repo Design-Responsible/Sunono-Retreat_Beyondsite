@@ -23,7 +23,7 @@ export const nav = [
   { label: 'Amenities', href: '#amenities' },
   { label: 'Location', href: '#location' },
   { label: 'Reviews', href: '#guests' },
-  { label: 'Events', href: '#events' },
+  { label: 'Events', href: '/events' },
 ];
 export const navMore = [
   { label: 'The Rooms', href: '#plan' },

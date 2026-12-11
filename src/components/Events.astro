@@ -1,6 +1,5 @@
 ---
 import { events, site } from '../data/content';
-import SectionLabel from './SectionLabel.astro';
 import Icon from './Icon.astro';
 ---
 <section id="events" class="section bg-navy ev" data-events>
@@ -8,8 +7,8 @@ import Icon from './Icon.astro';
   <div class="wrap">
     <div class="head">
       <div class="section-head">
-        <SectionLabel n="07" label="events" />
-        <h2 class="t-headline" data-reveal>{events.title[0]}<br />{events.title[1]}</h2>
+        <p class="t-label back"><a href="/">← back to the house</a></p>
+        <h1 class="t-headline" data-reveal>{events.title[0]}<br />{events.title[1]}</h1>
       </div>
       <p class="intro" data-reveal>{events.intro}</p>
     </div>
@@ -50,7 +49,9 @@ import Icon from './Icon.astro';
 </section>
 
 <style>
-  .ev { overflow: hidden; color: #fff; }
+  .ev { overflow: hidden; color: #fff; min-height: 100vh; padding-top: 170px; }
+  .back a { color: rgb(255 255 255 / .75); }
+  .back a:hover { color: #fff; }
   /* soft colour behind the glass, from the palette */
   .blobs span { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .55; pointer-events: none; }
   .b1 { width: 520px; height: 520px; background: var(--red); left: -120px; top: 30%; }

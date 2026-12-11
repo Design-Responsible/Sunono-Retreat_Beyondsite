@@ -4,7 +4,7 @@ import Icon from './Icon.astro';
 const year = new Date().getFullYear();
 const base = Astro.url.pathname === '/' ? '' : '/';
 ---
-<footer class="ft">
+<footer class:list={["ft", base === "" && "over"]}>
   <div class="bg" aria-hidden="true"><img src={footer.photo} alt="" loading="lazy" /></div>
   <div class="wrap">
     <div class="cols">
@@ -32,7 +32,9 @@ const base = Astro.url.pathname === '/' ? '' : '/';
 
 <style>
   /* the footer rides up over the last of the evening photo, so the estate stays behind the links */
-  .ft { position: relative; z-index: 1; overflow: hidden; margin-top: -100vh; padding-top: 62vh; background: var(--ink); }
+  .ft { position: relative; z-index: 1; overflow: hidden; padding-top: 140px; background: var(--ink); }
+  /* home only: ride up over the closer's last frame */
+  .ft.over { margin-top: -100vh; padding-top: 62vh; }
   /* the estate stays behind the links: the same evening photo, pinned to the screen exactly where the
      closer's full-screen frame sits, so the footer slides up over a still house */
   .bg { position: absolute; inset: 0; pointer-events: none; clip-path: inset(0); }
