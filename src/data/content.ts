@@ -230,9 +230,9 @@ export const closer = {
   line: ['we’ll leave the lights', 'for you'], // rendered as: line[0] / on [photo] line[1]
   chip: '/images/lake-dawn-chip.jpg',
   steps: [
-    { src: '/images/trees.jpg', text: 'over the Ochil Hills,' },
-    { src: '/images/garden.jpg', text: 'past the lake below the lawn,' },
-    { src: '/images/house-evening.jpg', text: 'to the house, lights on.', shift: true },
+    { src: '/images/trees.jpg', text: 'under the Ochil Hills,' },
+    { src: '/images/garden.jpg', text: 'a lake below the lawn,' },
+    { src: '/images/house-evening.jpg', text: 'and the house, lights on.', shift: true },
   ],
 };
 
