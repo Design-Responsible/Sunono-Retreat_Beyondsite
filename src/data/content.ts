@@ -23,6 +23,7 @@ export const nav = [
   { label: 'Amenities', href: '#amenities' },
   { label: 'Location', href: '#location' },
   { label: 'Reviews', href: '#guests' },
+  { label: 'Events', href: '#events' },
 ];
 export const navMore = [
   { label: 'The Rooms', href: '#plan' },
@@ -189,6 +190,21 @@ export const guestbook = {
     pills: ['feda@sunono.scot', 'WhatsApp +44 7379 842287'],
     cta: 'Message Feda',
   },
+};
+
+// Events calendar. EXAMPLE entries only, so the calendar can be reviewed: replace them with Feda's real
+// events (or empty the list) before launch. Each sign-up is sent through the Netlify form "event-signup".
+export const events = {
+  title: ['what’s on', 'at the house'],
+  intro: 'Retreats, readings and workshops through the year. Tap a date to see the details and save your place.',
+  list: [
+    { id: 'ex-1', date: '2027-01-16', time: '10:00 – 13:00', title: 'Writing morning', kind: 'Workshop', example: true,
+      blurb: 'Example event. Replace with the real title, time, host, what is included and how many places there are.' },
+    { id: 'ex-2', date: '2027-01-23', time: '19:00', title: 'Fireside reading', kind: 'Reading', example: true,
+      blurb: 'Example event. Replace with the real details before launch.' },
+    { id: 'ex-3', date: '2027-02-06', end: '2027-02-08', time: 'Fri to Sun', title: 'Weekend writing retreat', kind: 'Retreat', example: true,
+      blurb: 'Example event. Replace with the real details before launch.' },
+  ],
 };
 
 export const know = {

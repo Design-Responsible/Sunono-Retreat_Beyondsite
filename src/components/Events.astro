@@ -1,0 +1,215 @@
+---
+import { events, site } from '../data/content';
+import SectionLabel from './SectionLabel.astro';
+import Icon from './Icon.astro';
+---
+<section id="events" class="section bg-navy ev" data-events>
+  <div class="blobs" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
+  <div class="wrap">
+    <div class="head">
+      <div class="section-head">
+        <SectionLabel n="07" label="events" />
+        <h2 class="t-headline" data-reveal>{events.title[0]}<br />{events.title[1]}</h2>
+      </div>
+      <p class="intro" data-reveal>{events.intro}</p>
+    </div>
+
+    <div class="cal" data-reveal>
+      <div class="bar">
+        <button class="nav round" data-cal-prev aria-label="Previous month"><Icon name="left" /></button>
+        <p class="month" data-cal-month aria-live="polite"></p>
+        <button class="nav round" data-cal-next aria-label="Next month"><Icon name="right" /></button>
+      </div>
+      <div class="dow" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+      <div class="grid" data-cal-grid role="grid"></div>
+      <ul class="agenda" data-cal-agenda aria-label="Events this month"></ul>
+    </div>
+  </div>
+
+  <dialog class="evd" data-ev-dialog aria-label="Event details">
+    <button class="x round" data-ev-close aria-label="Close"><Icon name="close" /></button>
+    <p class="kind" data-ev-kind></p>
+    <h3 class="t" data-ev-title></h3>
+    <p class="when" data-ev-when></p>
+    <p class="blurb" data-ev-blurb></p>
+    <form name="event-signup" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-ev-form>
+      <input type="hidden" name="form-name" value="event-signup" />
+      <input type="hidden" name="event" data-ev-field />
+      <p hidden><label>Leave this empty <input name="bot-field" /></label></p>
+      <p class="lab">Save your place</p>
+      <label class="f"><span>Name</span><input name="name" required autocomplete="name" /></label>
+      <label class="f"><span>Email</span><input name="email" type="email" required autocomplete="email" /></label>
+      <label class="f"><span>Places</span><input name="places" type="number" min="1" max="10" value="1" required /></label>
+      <label class="f wide"><span>Anything Feda should know?</span><textarea name="note" rows="2"></textarea></label>
+      <button class="btn btn-cream go" type="submit">Sign up <Icon name="arrow" class="arrow" /></button>
+      <p class="msg" data-ev-msg role="status"></p>
+      <p class="alt">Or message Feda on <a href={site.whatsapp} target="_blank" rel="noopener">WhatsApp</a>.</p>
+    </form>
+  </dialog>
+  <script type="application/json" data-ev-json set:html={JSON.stringify(events.list)} />
+</section>
+
+<style>
+  .ev { overflow: hidden; color: #fff; }
+  /* soft colour behind the glass, from the palette */
+  .blobs span { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .55; pointer-events: none; }
+  .b1 { width: 520px; height: 520px; background: var(--red); left: -120px; top: 30%; }
+  .b2 { width: 460px; height: 460px; background: var(--lilac); right: -100px; top: 10%; opacity: .45; }
+  .b3 { width: 380px; height: 380px; background: var(--mint); right: 25%; bottom: -160px; opacity: .3; }
+  .wrap { position: relative; }
+  .head { display: grid; grid-template-columns: 1fr minmax(0, 420px); gap: 40px; align-items: end; }
+  .intro { font-size: 17px; line-height: 1.6; color: rgb(255 255 255 / .85); }
+
+  .cal { margin-top: 56px; padding: clamp(16px, 2.4vw, 32px); border-radius: 28px;
+    background: rgb(255 255 255 / .08); border: 1px solid rgb(255 255 255 / .22);
+    backdrop-filter: blur(22px) saturate(1.2); -webkit-backdrop-filter: blur(22px) saturate(1.2);
+    box-shadow: 0 30px 80px rgb(10 12 40 / .35), inset 0 1px 0 rgb(255 255 255 / .18); }
+  .bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+  .month { font-family: var(--font-head); font-size: clamp(24px, 2.6vw, 36px); font-weight: 400; letter-spacing: -0.02em; }
+  .round { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: #fff;
+    background: rgb(255 255 255 / .1); border: 1px solid rgb(255 255 255 / .25); transition: background .2s; }
+  .round:hover:not(:disabled) { background: rgb(255 255 255 / .2); }
+  .round:disabled { opacity: .35; cursor: default; }
+  .round :global(svg) { width: 18px; height: 18px; }
+  .dow, .grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+  .dow span { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: rgb(255 255 255 / .6); padding: 0 10px 10px; }
+  .grid :global(.day) { position: relative; min-height: 112px; padding: 10px; border-radius: 14px; text-align: left;
+    background: rgb(255 255 255 / .06); border: 1px solid rgb(255 255 255 / .1); display: flex; flex-direction: column; gap: 6px; }
+  .grid :global(.day.out) { opacity: .3; }
+  .grid :global(.day.past) { opacity: .5; }
+  .grid :global(.day.today) { border-color: rgb(255 255 255 / .55); }
+  .grid :global(.num) { font-size: 14px; color: rgb(255 255 255 / .85); }
+  .grid :global(.day.today .num) { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #fff; color: var(--navy); font-weight: 600; }
+  .grid :global(.evb) { display: block; width: 100%; text-align: left; font-size: 13px; line-height: 1.3; color: #fff; padding: 6px 8px; border-radius: 8px;
+    background: var(--red); box-shadow: 0 6px 16px rgb(214 60 66 / .35); transition: transform .15s, box-shadow .15s; }
+  .grid :global(.evb:hover) { transform: translateY(-1px); box-shadow: 0 10px 22px rgb(214 60 66 / .45); }
+  .grid :global(.evb small) { display: block; opacity: .85; font-size: 11px; }
+  .grid :global(.evb .ex), .agenda :global(.ex) { display: inline-block; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; padding: 1px 6px; margin-left: 4px; border-radius: 6px; background: rgb(255 255 255 / .25); vertical-align: 1px; }
+  .agenda { display: none; list-style: none; padding: 0; margin: 16px 0 0; }
+  .agenda :global(li + li) { margin-top: 8px; }
+  .agenda :global(button) { width: 100%; display: flex; gap: 14px; align-items: center; text-align: left; padding: 12px 14px; border-radius: 14px; color: #fff;
+    background: rgb(255 255 255 / .08); border: 1px solid rgb(255 255 255 / .15); }
+  .agenda :global(.d) { flex: none; width: 48px; text-align: center; font-family: var(--font-head); font-size: 22px; line-height: 1; }
+  .agenda :global(.d small) { display: block; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; opacity: .7; margin-top: 4px; }
+  .agenda :global(.empty) { color: rgb(255 255 255 / .7); font-size: 15px; padding: 6px 2px; }
+
+  /* event details + sign-up */
+  .evd { width: min(560px, calc(100vw - 32px)); max-height: calc(100svh - 32px); overflow: auto; padding: 32px; border-radius: 24px; border: 1px solid rgb(255 255 255 / .25);
+    color: #fff; background: rgb(40 47 100 / .82); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); box-shadow: 0 40px 100px rgb(0 0 0 / .45); }
+  .evd::backdrop { background: rgb(13 12 10 / .55); backdrop-filter: blur(4px); }
+  .x { position: absolute; top: 16px; right: 16px; }
+  .kind { display: inline-block; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; background: var(--red); }
+  .t { font-family: var(--font-head); font-size: clamp(28px, 3vw, 38px); font-weight: 400; letter-spacing: -0.02em; line-height: 1.1; margin: 14px 40px 8px 0; }
+  .when { color: rgb(255 255 255 / .85); font-size: 16px; }
+  .blurb { margin: 14px 0 22px; line-height: 1.6; color: rgb(255 255 255 / .85); }
+  form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding-top: 22px; border-top: 1px solid rgb(255 255 255 / .15); }
+  .lab { grid-column: 1 / -1; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: rgb(255 255 255 / .7); }
+  .f { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: rgb(255 255 255 / .75); }
+  .f.wide, .f:first-of-type { grid-column: 1 / -1; }
+  .f input, .f textarea { font: inherit; font-size: 15px; color: #fff; padding: 11px 14px; border-radius: 12px; background: rgb(255 255 255 / .1); border: 1px solid rgb(255 255 255 / .22); }
+  .f input:focus, .f textarea:focus { outline: 2px solid rgb(255 255 255 / .6); outline-offset: 1px; }
+  .go { grid-column: 1 / -1; justify-content: center; height: 46px; }
+  .msg { grid-column: 1 / -1; font-size: 14px; min-height: 1em; }
+  .alt { grid-column: 1 / -1; font-size: 13px; color: rgb(255 255 255 / .7); }
+  .alt a { text-decoration: underline; color: #fff; }
+
+  @media (max-width: 900px) {
+    .head { grid-template-columns: 1fr; }
+    .dow, .grid { gap: 4px; }
+    .dow span { padding: 0 0 8px; text-align: center; font-size: 10px; letter-spacing: .05em; }
+    .grid :global(.day) { min-height: 48px; padding: 6px 0; align-items: center; border-radius: 10px; }
+    .grid :global(.evb) { width: 8px; height: 8px; padding: 0; border-radius: 50%; font-size: 0; box-shadow: none; }
+    .grid :global(.evb .ex), .grid :global(.evb small) { display: none; }
+    .grid :global(.day.has) { border-color: rgb(255 255 255 / .4); cursor: pointer; }
+    .agenda { display: block; }
+    .evd { padding: 24px 20px; }
+  }
+</style>
+
+<script>
+  type Ev = { id: string; date: string; end?: string; time?: string; title: string; kind?: string; blurb?: string; example?: boolean };
+  document.querySelectorAll<HTMLElement>('[data-events]').forEach((sec) => {
+    const list: Ev[] = JSON.parse(sec.querySelector('[data-ev-json]')!.textContent || '[]');
+    const grid = sec.querySelector<HTMLElement>('[data-cal-grid]')!, agenda = sec.querySelector<HTMLElement>('[data-cal-agenda]')!;
+    const label = sec.querySelector<HTMLElement>('[data-cal-month]')!;
+    const prev = sec.querySelector<HTMLButtonElement>('[data-cal-prev]')!, next = sec.querySelector<HTMLButtonElement>('[data-cal-next]')!;
+    const dlg = sec.querySelector<HTMLDialogElement>('[data-ev-dialog]')!, form = sec.querySelector<HTMLFormElement>('[data-ev-form]')!;
+    const msg = sec.querySelector<HTMLElement>('[data-ev-msg]')!;
+    const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    const parse = (s: string) => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+    const fmt = (s: string, o: Intl.DateTimeFormatOptions) => parse(s).toLocaleDateString('en-GB', o);
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    const todayIso = iso(today);
+    const onDay = (d: string) => list.filter((e) => d >= e.date && d <= (e.end || e.date));
+    const esc = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+
+    // open on this month, or on the first month with an upcoming event if this month has none
+    const upcoming = list.filter((e) => (e.end || e.date) >= todayIso).sort((a, b) => a.date.localeCompare(b.date));
+    let view = new Date(today.getFullYear(), today.getMonth(), 1);
+    if (upcoming.length && !list.some((e) => e.date.slice(0, 7) === todayIso.slice(0, 7))) {
+      const f = parse(upcoming[0].date); view = new Date(f.getFullYear(), f.getMonth(), 1);
+    }
+    const thisMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+
+    const chip = (e: Ev) => `<button class="evb" type="button" data-ev="${e.id}" aria-label="${esc(e.title)}, ${fmt(e.date, { day: 'numeric', month: 'long' })}">${esc(e.title)}${e.example ? '<span class="ex">Example</span>' : ''}${e.time ? `<small>${esc(e.time)}</small>` : ''}</button>`;
+
+    const render = () => {
+      label.textContent = view.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+      prev.disabled = view <= thisMonth;
+      const first = new Date(view); const lead = (first.getDay() + 6) % 7; // Monday first
+      const start = new Date(view.getFullYear(), view.getMonth(), 1 - lead);
+      const cells: string[] = [];
+      for (let i = 0; i < 42; i++) {
+        const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
+        if (i >= 35 && d.getMonth() !== view.getMonth()) break;
+        const ds = iso(d), evs = onDay(ds);
+        const cls = ['day', d.getMonth() !== view.getMonth() && 'out', ds < todayIso && 'past', ds === todayIso && 'today'].filter(Boolean).join(' ');
+        const inMonth = d.getMonth() === view.getMonth() && evs.length;
+        cells.push(`<div class="${cls}${inMonth ? ' has' : ''}"${inMonth ? ` data-ev="${evs[0].id}"` : ''} role="gridcell" aria-label="${d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}${evs.length ? `, ${evs.length} event${evs.length > 1 ? 's' : ''}` : ''}"><span class="num">${d.getDate()}</span>${d.getMonth() === view.getMonth() ? evs.map(chip).join('') : ''}</div>`);
+      }
+      grid.innerHTML = cells.join('');
+      const ym = iso(view).slice(0, 7);
+      const month = list.filter((e) => e.date.slice(0, 7) === ym || (e.end || e.date).slice(0, 7) === ym).sort((a, b) => a.date.localeCompare(b.date));
+      agenda.innerHTML = month.length
+        ? month.map((e) => `<li><button type="button" data-ev="${e.id}"><span class="d">${parse(e.date).getDate()}<small>${fmt(e.date, { weekday: 'short' })}</small></span><span>${esc(e.title)}${e.example ? '<span class="ex">Example</span>' : ''}<br /><small>${esc(e.time || '')}</small></span></button></li>`).join('')
+        : '<li class="empty">Nothing planned this month yet.</li>';
+    };
+
+    const open = (id: string) => {
+      const e = list.find((x) => x.id === id); if (!e) return;
+      sec.querySelector('[data-ev-kind]')!.textContent = (e.kind || 'Event') + (e.example ? ' · Example' : '');
+      sec.querySelector('[data-ev-title]')!.textContent = e.title;
+      const range = e.end && e.end !== e.date
+        ? `${fmt(e.date, { weekday: 'short', day: 'numeric', month: 'long' })} to ${fmt(e.end, { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' })}`
+        : fmt(e.date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+      sec.querySelector('[data-ev-when]')!.textContent = e.time ? `${range} · ${e.time}` : range;
+      sec.querySelector('[data-ev-blurb]')!.textContent = e.blurb || '';
+      sec.querySelector<HTMLInputElement>('[data-ev-field]')!.value = `${e.title} (${e.date})`;
+      msg.textContent = ''; form.querySelector<HTMLButtonElement>('.go')!.disabled = false;
+      dlg.showModal();
+    };
+
+    sec.addEventListener('click', (ev) => {
+      const b = (ev.target as HTMLElement).closest<HTMLElement>('[data-ev]'); if (b) open(b.dataset.ev!);
+    });
+    prev.addEventListener('click', () => { view = new Date(view.getFullYear(), view.getMonth() - 1, 1); render(); });
+    next.addEventListener('click', () => { view = new Date(view.getFullYear(), view.getMonth() + 1, 1); render(); });
+    sec.querySelector('[data-ev-close]')!.addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', (ev) => { if (ev.target === dlg) dlg.close(); });
+
+    form.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      const btn = form.querySelector<HTMLButtonElement>('.go')!; btn.disabled = true; msg.textContent = 'Sending…';
+      try {
+        const body = new URLSearchParams(new FormData(form) as unknown as Record<string, string>).toString();
+        const r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body });
+        if (!r.ok) throw new Error(String(r.status));
+        msg.textContent = 'Thank you. Your place is requested, and Feda will be in touch to confirm.';
+        form.reset();
+      } catch {
+        msg.textContent = 'That didn’t send. Please try again, or message Feda on WhatsApp.'; btn.disabled = false;
+      }
+    });
+    render();
+  });
+</script>

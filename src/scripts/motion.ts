@@ -27,7 +27,7 @@ if (header && new URLSearchParams(location.search).get('nav') === 'section') {
     lilac: ['var(--lilac)', 'var(--navy)'], blue: ['var(--pale-blue)', 'var(--navy)'] } as const;
   const tones: [string, keyof typeof C][] = [
     ['.hero', 'navy'], ['#house', 'red'], ['#plan', 'navy'], ['#gallery', 'red'], ['#amenities', 'mint'],
-    ['#location', 'navy'], ['#guests', 'navy'], ['#know', 'lilac'], ['#book', 'red'], ['.closer', 'navy'], ['footer', 'blue'],
+    ['#location', 'navy'], ['#guests', 'navy'], ['#events', 'red'], ['#know', 'lilac'], ['#book', 'red'], ['.closer', 'navy'], ['footer', 'blue'],
   ];
   const els = tones.map(([s, c]) => [document.querySelector<HTMLElement>(s), c] as const).filter(([e]) => e);
   const segs = $$<HTMLAnchorElement>('.seg', header);
