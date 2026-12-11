@@ -231,8 +231,8 @@ export const closer = {
   chip: '/images/lake-dawn-chip.jpg',
   steps: [
     { src: '/images/trees.jpg', text: 'over the Ochil Hills,' },
-    { src: '/images/house.jpg', text: 'down the drive to the house,' },
-    { src: '/images/garden.jpg', text: 'and the lake below the lawn.' },
+    { src: '/images/garden.jpg', text: 'past the lake below the lawn,' },
+    { src: '/images/house-evening.jpg', text: 'to the house, lights on.', shift: true },
   ],
 };
 
