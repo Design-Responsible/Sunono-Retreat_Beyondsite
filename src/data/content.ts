@@ -230,14 +230,15 @@ export const closer = {
   line: ['we’ll leave the lights', 'for you'], // rendered as: line[0] / on [photo] line[1]
   chip: '/images/sky.jpg',
   steps: [
-    { src: '/images/trees.jpg', text: 'above you, the canopy' },
-    { src: '/images/house.jpg', text: 'then the house, lit' },
-    { src: '/images/garden.jpg', text: 'and below it, the understorey' },
+    { src: '/images/trees.jpg', text: 'over the Ochil Hills,' },
+    { src: '/images/house.jpg', text: 'down the drive to the house,' },
+    { src: '/images/garden.jpg', text: 'and the lake below the lawn.' },
   ],
 };
 
 export const footer = {
-  house: [['the house', '#house'], ['the rooms', '#plan'], ['gallery', '#gallery'], ['amenities', '#amenities'], ['location', '#location'], ['good to know', '#know']],
+  house: [['The House', '#house'], ['The Rooms', '#plan'], ['Gallery', '#gallery'], ['Amenities', '#amenities'], ['Location', '#location'], ['Good to Know', '#know']],
+  tagline: 'Where stories find their wings',
   socials: [['Instagram', 'https://www.instagram.com/sunono.retreat/'], ['Facebook', 'https://www.facebook.com/profile.php?id=61596677361354']],
   // Google Maps driving times to KY13 0PD, checked 10 Dec 2026 (Edinburgh 53 min, Airport 37 min, Glasgow 54 min), rounded up.
   gettingHere: ['About 40 min from Edinburgh Airport', 'About 55 min from Edinburgh', 'About 55 min from Glasgow', 'By car, via the M90 or M80'],
