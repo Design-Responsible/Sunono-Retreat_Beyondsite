@@ -185,7 +185,7 @@ export const guestbook = {
     // Quote is the retreat's own words from the sunono.scot landing page. Photo: brand mark until a portrait arrives.
     quote: '“Your local guide, your chef or your first reader. We can be any or all of these.”',
     name: 'Feda Shtia',
-    photo: '/brand/mark.png',
+    photo: '/images/feda.jpg',
     pills: ['feda@sunono.scot', 'WhatsApp +44 7379 842287'],
     cta: 'Message Feda',
   },
