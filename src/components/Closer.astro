@@ -8,7 +8,6 @@ import { closer } from '../data/content';
       {closer.steps.map((s, i) => <img src={s.src} alt="" data-step-img={i} class:list={[i === 0 && 'on']} />)}
       <img class="chip-img on" src={closer.chip} alt="" data-chip-img />
       <div class="shade"></div>
-      <div class="fade"></div>
     </div>
     <div class="steps">
       {closer.steps.map((s, i) => <p class="step" data-step={i} aria-hidden={s.text ? undefined : 'true'}>{s.text}</p>)}
@@ -17,7 +16,7 @@ import { closer } from '../data/content';
 </section>
 
 <style>
-  .closer { position: relative; height: 260vh; background: var(--ink); }
+  .closer { position: relative; height: 320vh; background: var(--ink); }
   .pin { position: sticky; top: 0; height: 100vh; overflow: hidden; display: grid; place-items: center; }
   .line { font-family: var(--font-head); position: relative; z-index: 1; text-align: center; font-size: clamp(44px, 5.8vw, 84px); font-weight: 300; letter-spacing: -0.03em; line-height: 1.12; transition: opacity .3s; }
   .chip-slot { display: inline-block; width: 1.75em; height: .88em; vertical-align: -.06em; margin: 0 .2em; }
@@ -27,7 +26,7 @@ import { closer } from '../data/content';
   .chip-img { z-index: 1; }
   .shade { position: absolute; inset: 0; z-index: 2; background: rgb(13 12 10 / .12); opacity: var(--shade, 0); }
   /* bottom of the photo melts into the footer's ink */
-  .fade { position: absolute; left: 0; right: 0; bottom: 0; height: 45%; z-index: 2; pointer-events: none; background: linear-gradient(180deg, rgb(13 12 10 / 0), var(--ink)); opacity: var(--shade, 0); }
+  .fade { position: absolute; left: 0; right: 0; bottom: 0; height: 40%; z-index: 2; pointer-events: none; background: linear-gradient(180deg, rgb(13 12 10 / 0), rgb(13 12 10 / .45)); opacity: var(--shade, 0); }
   .steps { position: absolute; z-index: 3; left: var(--pad); top: 50%; translate: 0 -50%; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
   .step { font-family: var(--font-head); font-size: clamp(32px, 4.4vw, 64px); font-weight: 300; letter-spacing: -0.025em; line-height: 1.15; opacity: 0; transform: translateY(20px); transition: opacity .7s var(--ease), transform .9s var(--ease-out); }
   .step.on { opacity: 1; transform: none; }

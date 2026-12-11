@@ -297,7 +297,7 @@ $$('[data-closer]').forEach((sec) => {
     const total = r.height - innerHeight;
     const p = clamp(-r.top / total);
     const s = slot.getBoundingClientRect();
-    const grow = clamp((p - 0.06) / 0.5); // pill → full screen over half the section
+    const grow = clamp((p - 0.06) / 0.42); // pill → full screen before the footer slides over it
     const e = grow < .5 ? 4 * grow ** 3 : 1 - (-2 * grow + 2) ** 3 / 2;
     const w = s.width + (innerWidth - s.width) * e, h = s.height + (innerHeight - s.height) * e;
     const cx = s.left + s.width / 2, cy = s.top + s.height / 2;

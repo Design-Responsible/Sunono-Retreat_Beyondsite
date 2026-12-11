@@ -241,5 +241,5 @@ export const footer = {
   socials: [['Instagram', 'https://www.instagram.com/sunono.retreat/'], ['Facebook', 'https://www.facebook.com/profile.php?id=61596677361354']],
   // Google Maps driving times to KY13 0PD, checked 10 Dec 2026 (Edinburgh 53 min, Airport 37 min, Glasgow 54 min), rounded up.
   gettingHere: ['About 40 min from Edinburgh Airport', 'About 55 min from Edinburgh', 'About 55 min from Glasgow', 'By car, via the M90 or M80'],
-  photo: '/images/path.jpg',
+  photo: '/images/house-evening.jpg',
 };
