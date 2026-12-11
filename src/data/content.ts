@@ -228,7 +228,7 @@ export const book = {
 
 export const closer = {
   line: ['we’ll leave the lights', 'for you'], // rendered as: line[0] / on [photo] line[1]
-  chip: '/images/sky.jpg',
+  chip: '/images/lake-dawn-chip.jpg',
   steps: [
     { src: '/images/trees.jpg', text: 'over the Ochil Hills,' },
     { src: '/images/house.jpg', text: 'down the drive to the house,' },
