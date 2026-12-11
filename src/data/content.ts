@@ -227,8 +227,12 @@ export const book = {
 };
 
 export const closer = {
-  line: ['we’ll leave the lights', 'for you'], // rendered as: line[0] / on line[1]
-  photo: '/images/house-evening.jpg',
+  line: ['we’ll leave the lights', 'for you'], // rendered as: line[0] / on [photo] line[1]
+  // the pill beside "on" grows into the full-screen evening photo as you scroll
+  chip: '/images/house-evening.jpg',
+  steps: [
+    { src: '/images/house-evening.jpg', text: '' },
+  ],
 };
 
 export const footer = {
