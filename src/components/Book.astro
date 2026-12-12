@@ -21,18 +21,18 @@ import Icon from './Icon.astro';
       <div class="extras" aria-label="Extras" data-extras>
         <p class="t-label soft">Extras · tap to plan</p>
         {book.extras.map((x, i) => (
-          <article class="xcard" data-reveal data-xcard={x.title} style={`--d:${i * 0.08}s`}>
-            <button type="button" class="xhead" aria-expanded="false" aria-controls={`x-${i}`}>
+          <article class="xcard" data-reveal data-xcard={x.title} data-single={x.options.length ? undefined : ""} style={`--d:${i * 0.08}s`}>
+            <button type="button" class="xhead" {...(x.options.length ? { 'aria-expanded': 'false', 'aria-controls': `x-${i}` } : { 'aria-pressed': 'false' })}>
               <span class="xn">{String(i + 1).padStart(2, '0')}</span>
               <span class="xt"><span class="h">{x.title}</span><span class="t-small">{x.text}</span></span>
               <span class="xplus" aria-hidden="true"><Icon name="plus" /></span>
             </button>
-            <div class="xbody" id={`x-${i}`} hidden>
+            {x.options.length > 0 && <div class="xbody" id={`x-${i}`} hidden>
               <p class="t-label soft">{x.pick}</p>
               <div class="chips">{x.options.map((o) => <button type="button" class="chip" aria-pressed="false" data-opt={o}>{o}</button>)}</div>
               <p class="t-small more">{x.more}</p>
               <button type="button" class="toplan" data-toplan>See my plan <Icon name="arrow" class="arrow" /></button>
-            </div>
+            </div>}
           </article>
         ))}
       </div>
@@ -93,7 +93,7 @@ import Icon from './Icon.astro';
   .xt .t-small { color: var(--cream-soft); }
   .xplus { flex: none; width: 32px; height: 32px; margin-top: 4px; border-radius: 50%; display: grid; place-items: center; border: 1px solid rgb(255 255 255 / .3); transition: transform .3s var(--ease-out); }
   .xplus :global(svg) { width: 14px; height: 14px; }
-  .xcard.open .xplus { transform: rotate(45deg); }
+  .xcard.open .xplus, .xcard[data-single].has .xplus { transform: rotate(45deg); }
   .xbody { padding: 0 24px 22px 82px; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
   .chip { font-size: 14px; padding: 8px 14px; border-radius: 999px; color: var(--cream); background: rgb(255 255 255 / .08); border: 1px solid rgb(255 255 255 / .22); transition: background .2s, border-color .2s; }
@@ -161,17 +161,19 @@ import Icon from './Icon.astro';
     if (!ul || !field || !din || !dout || !gOut) return;
     if (din.value) { const m = new Date(din.value + 'T12:00'); m.setDate(m.getDate() + 1); dout.min = iso(m); if (dout.value && dout.value <= din.value) dout.value = iso(m); }
     gOut.textContent = String(guests);
-    const rows = cards.map((c) => [c.dataset.xcard!, [...c.querySelectorAll<HTMLElement>('.chip[aria-pressed="true"]')].map((b) => b.dataset.opt!)] as const)
+    const picked = (c: HTMLElement) => c.hasAttribute('data-single') ? (c.querySelector('.xhead')!.getAttribute('aria-pressed') === 'true' ? ['Yes, please'] : []) : [...c.querySelectorAll<HTMLElement>('.chip[aria-pressed="true"]')].map((b) => b.dataset.opt!);
+    const rows = cards.map((c) => [c.dataset.xcard!, picked(c)] as const)
       .filter(([, picks]) => picks.length);
-    cards.forEach((c) => c.classList.toggle('has', !!c.querySelector('.chip[aria-pressed="true"]')));
+    cards.forEach((c) => c.classList.toggle('has', picked(c).length > 0));
     ul.innerHTML = rows.length
-      ? rows.map(([t, p]) => `<li><strong>${esc(t)}</strong>${p.map((o) => `<span class="pick">${esc(o)}<button type="button" data-unpick="${esc(t)}|${esc(o)}" aria-label="Remove ${esc(o)}">×</button></span>`).join('')}</li>`).join('')
+      ? rows.map(([t, p]) => `<li>${p[0] === 'Yes, please' ? '' : `<strong>${esc(t)}</strong>`}${p.map((o) => `<span class="pick">${esc(o === 'Yes, please' ? t : o)}<button type="button" data-unpick="${esc(t)}|${esc(o)}" aria-label="Remove ${esc(o)}">×</button></span>`).join('')}</li>`).join('')
       : emptyLi;
     const dates = din.value ? `${nice(din.value)}${dout.value ? ' to ' + nice(dout.value) : ''}` : 'not given';
-    field.value = [`Dates: ${dates}`, `Guests: ${guests}`, ...rows.map(([t, p]) => `${t}: ${p.join(', ')}`)].join('\n');
+    field.value = [`Dates: ${dates}`, `Guests: ${guests}`, ...rows.map(([t, p]) => p[0] === 'Yes, please' ? `${t}: yes` : `${t}: ${p.join(', ')}`)].join('\n');
   };
   cards.forEach((c) => {
-    const head = c.querySelector<HTMLButtonElement>('.xhead')!, body = c.querySelector<HTMLElement>('.xbody')!;
+    const head = c.querySelector<HTMLButtonElement>('.xhead')!, body = c.querySelector<HTMLElement>('.xbody');
+    if (!body) { head.addEventListener('click', () => { head.setAttribute('aria-pressed', String(head.getAttribute('aria-pressed') !== 'true')); sync(); }); return; }
     head.addEventListener('click', () => {
       const open = head.getAttribute('aria-expanded') !== 'true';
       head.setAttribute('aria-expanded', String(open)); body.hidden = !open; c.classList.toggle('open', open);
@@ -184,6 +186,8 @@ import Icon from './Icon.astro';
   ul?.addEventListener('click', (e) => {
     const b = (e.target as HTMLElement).closest<HTMLElement>('[data-unpick]'); if (!b) return;
     const [card, opt] = b.dataset.unpick!.split('|');
+    const sc = cards.find((c) => c.dataset.xcard === card && c.hasAttribute('data-single'));
+    if (sc) { sc.querySelector('.xhead')!.setAttribute('aria-pressed', 'false'); sync(); return; }
     cards.find((c) => c.dataset.xcard === card)?.querySelector<HTMLElement>(`.chip[data-opt="${CSS.escape(opt)}"]`)?.setAttribute('aria-pressed', 'false');
     sync();
   });

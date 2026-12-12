@@ -241,9 +241,7 @@ export const book = {
     { title: 'Manuscript reading & review', text: 'Bring your pages. Feda can read your work and talk it through with you.',
       pick: 'What you’d bring', more: 'Tell Feda a little about the work in your message.',
       options: ['A few chapters', 'A full manuscript', 'Poetry', 'A conversation about my work'] },
-    { title: 'Cooking classes', text: 'Cook alongside Feda and learn the dishes from the dinner table.',
-      pick: 'What you’d like to cook', more: 'Dietary needs? Add them to your message.',
-      options: ['Tagines', 'Fresh pasta', 'Salmon', 'Steak', 'Surprise me'] },
+    { title: 'Cooking classes by Feda', text: 'Cook alongside Feda and learn the dishes from the dinner table. Tap to add it to your plan.', options: [] },
   ],
   host: ['Feda Shtia · your host', 'WhatsApp +44 7379 842287'],
   day: [
