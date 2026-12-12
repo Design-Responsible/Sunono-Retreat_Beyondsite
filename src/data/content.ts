@@ -18,7 +18,7 @@ export const site = {
   // The booking engine. Paste its address here and the header and menu
   // "Check availability" buttons go straight to it. Empty = they scroll to
   // the "plan your stay" form instead.
-  bookingUrl: '',
+  bookingUrl: 'https://sunono.scot/sunono-retreat/#book', // temporary, until the booking engine is linked
 };
 
 // Direct-booking offer strip across the top of every page.
