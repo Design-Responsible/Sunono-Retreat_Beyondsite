@@ -3,6 +3,8 @@ import { site, nav, navMore } from '../data/content';
 import Icon from './Icon.astro';
 const base = Astro.url.pathname === '/' ? '' : '/';
 const h = (href: string) => (href.startsWith('#') ? `${base}${href}` : href);
+// Phone/iPad menu: Events in the top five, Reviews first under More
+const mobileNav = (() => { const all = [...nav, ...navMore]; const r = all.findIndex((l) => l.label === 'Reviews'); const e = all.findIndex((l) => l.label === 'Events'); if (r > -1 && e > -1) { const [ev] = all.splice(e, 1); all.splice(r, 0, ev); } return all; })();
 ---
 <header class="hdr" data-header>
   <div class="shade" aria-hidden="true"></div>
@@ -25,11 +27,11 @@ const h = (href: string) => (href.startsWith('#') ? `${base}${href}` : href);
     <button class="burger" aria-label="Open menu" aria-expanded="false" data-burger><Icon name="menu" class="i-open" /><Icon name="close" class="i-close" /></button>
   </div>
   <div class="sheet" data-sheet>
-    {[...nav, ...navMore].slice(0, 5).map((l) => <a href={h(l.href)}>{l.label}</a>)}
+    {mobileNav.slice(0, 5).map((l) => <a href={h(l.href)}>{l.label}</a>)}
     <details class="more-m">
       <summary>More <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6 8 10.5 12.5 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
       <div class="more-list">
-        {[...nav, ...navMore].slice(5).map((l) => <a href={h(l.href)}>{l.label}</a>)}
+        {mobileNav.slice(5).map((l) => <a href={h(l.href)}>{l.label}</a>)}
       </div>
     </details>
     <a class="btn btn-cream" href={h('#book')}>{site.cta}</a>
