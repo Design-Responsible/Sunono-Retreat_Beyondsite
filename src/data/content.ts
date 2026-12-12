@@ -62,18 +62,20 @@ export const house = {
     'Explore our luxurious retreats in a secluded 200-year-old {photo:0} Victorian house, set on a 15-hectare estate {photo:1} with a private garden and lake.',
   chips: ['/images/globe.jpg', '/images/bench.jpg'],
   glanceLabel: 'At a glance',
-  glance: ['Two couples', 'A small family', 'Long weekends', 'Working remotely', 'Slow mornings'],
+  // who it's for, from the retreat listing: writers, readers, artists, families; time alone or with the other guests
+  glance: ['Writers', 'Readers', 'Artists', 'Families', 'Time alone, or together'],
   intro:
-    'Beyond every window is the estate: old trees, a walled garden and the lake below the lawn. Arrive, find your desk and let the house keep the hours for you.',
+    'Beyond every window is the estate: old trees, a private garden and the lake below the lawn. Meals are made for you, so the day is yours to read, write or make.',
+  // Checked against Feda's Airbnb listings (retreat, Red Squirrel and Garden rooms), 12 Dec 2026.
   facts: [
-    ['Guests', 'up to 4'],
-    ['Bedrooms', '2 suites'],
-    ['Beds', '2 queen'],
-    ['Bathrooms', '2 ensuites + outdoor bath'],
-    ['Size', '140 m², one level'],
-    ['Check-in / out', '15:00 / 10:00, keypad'],
-    ['Parking', '2 cars, EV charger'],
-    ['Wi-fi', 'fast, throughout'],
+    ['Rooms', 'king or twin, each with its own bathroom'],
+    ['Meals', 'home-cooked, at the drawing-room table'],
+    ['The estate', '15 hectares, a private lake'],
+    ['BBQ hut', 'Scandinavian-style, by firelight'],
+    ['Evenings', 'an open fire, a library, no TV'],
+    ['Your host', 'Feda, Superhost, replies within the hour'],
+    ['Arriving', 'from 15:00, self check-in'],
+    ['Practical', 'free parking, wi-fi, desks to work at'],
   ],
 };
 
