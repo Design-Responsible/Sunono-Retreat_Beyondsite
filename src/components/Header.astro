@@ -22,7 +22,7 @@ const h = (href: string) => (href.startsWith('#') ? `${base}${href}` : href);
     <a class="book" href={h('#book')}>
       <span class="go">{site.cta}</span>
     </a>
-    <button class="burger" aria-label="Open menu" aria-expanded="false" data-burger><Icon name="menu" /></button>
+    <button class="burger" aria-label="Open menu" aria-expanded="false" data-burger><Icon name="menu" class="i-open" /><Icon name="close" class="i-close" /></button>
   </div>
   <div class="sheet" data-sheet>
     {[...nav, ...navMore].map((l) => <a href={h(l.href)}>{l.label}</a>)}
@@ -76,17 +76,24 @@ const h = (href: string) => (href.startsWith('#') ? `${base}${href}` : href);
   .from { color: var(--cream-muted); }
   .sep { width: 1px; height: 18px; background: var(--glass-line); }
   .go { font-weight: 450; }
-  .burger { display: none; justify-self: end; width: 42px; height: 42px; border-radius: 50%; background: rgb(255 255 255 / .1); border: 1px solid rgb(255 255 255 / .28); place-items: center; }
+  /* phone/iPad menu button takes the section colour, like the desktop pill */
+  .burger { display: none; justify-self: end; width: 44px; height: 44px; border-radius: 50%; place-items: center;
+    background: var(--pill-bg); color: var(--pill-fg); border: 1px solid var(--pill-line);
+    transition: background .5s var(--ease), color .5s var(--ease), border-color .5s; }
+  .burger :global(.i-close), .hdr.menu-open .burger :global(.i-open) { display: none; }
+  .hdr.menu-open .burger :global(.i-close) { display: block; }
+  .hdr.menu-open .burger { background: var(--mint); color: var(--navy); border-color: transparent; }
   .burger :global(svg) { width: 18px; height: 18px; }
   .sheet { display: none; }
   @media (max-width: 1099px) {
     .nav, .book { display: none; }
     .bar { grid-template-columns: 1fr auto; padding-top: 18px; padding-bottom: 18px; }
     .burger { display: grid; }
-    .sheet { display: flex; flex-direction: column; gap: 4px; position: fixed; inset: 0; padding: 96px var(--pad) 40px; background: var(--ink);
+    .sheet { display: flex; flex-direction: column; gap: 4px; position: fixed; inset: 0; padding: 96px var(--pad) 40px; background: var(--navy); color: #fff;
       opacity: 0; visibility: hidden; transition: opacity .35s, visibility .35s; z-index: -1; overflow-y: auto; }
     .sheet a:not(.btn) { font-size: 30px; font-weight: 300; letter-spacing: -0.02em; padding: 6px 0; }
-    .sheet .btn { margin-top: 24px; align-self: flex-start; }
+    .sheet .btn { margin-top: 24px; align-self: flex-start; background: var(--mint); color: var(--navy); }
+    .sheet a:not(.btn) { border-bottom: 1px solid rgb(255 255 255 / .1); }
     .hdr.menu-open .sheet { opacity: 1; visibility: visible; }
   }
 </style>
