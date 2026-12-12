@@ -134,7 +134,8 @@ const mobileNav = (() => { const all = [...nav, ...navMore]; const rank = (l) =>
     .sheet { display: flex; flex-direction: column; gap: 4px; position: fixed; inset: 0; padding: 96px var(--pad) 40px; background: var(--navy); color: #fff;
       opacity: 0; visibility: hidden; transition: opacity .35s, visibility .35s; z-index: -1; overflow-y: auto; }
     .sheet a:not(.btn) { font-size: 30px; font-weight: 300; letter-spacing: -0.02em; padding: 6px 0; }
-    .sheet .btn { margin-top: 24px; align-self: flex-start; background: var(--mint); color: var(--navy); }
+    .sheet .btn { margin-top: 28px; align-self: stretch; justify-content: center; min-height: 64px; padding: 0 28px;
+      font-size: 22px; font-weight: 400; letter-spacing: -0.01em; border-radius: 999px; background: var(--mint); color: var(--navy); }
     .sheet a:not(.btn) { border-bottom: 1px solid rgb(255 255 255 / .1); }
     .more-m summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between;
       font-size: 30px; font-weight: 300; letter-spacing: -0.02em; padding: 6px 0; border-bottom: 1px solid rgb(255 255 255 / .1); }
