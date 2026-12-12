@@ -25,7 +25,13 @@ const h = (href: string) => (href.startsWith('#') ? `${base}${href}` : href);
     <button class="burger" aria-label="Open menu" aria-expanded="false" data-burger><Icon name="menu" class="i-open" /><Icon name="close" class="i-close" /></button>
   </div>
   <div class="sheet" data-sheet>
-    {[...nav, ...navMore].map((l) => <a href={h(l.href)}>{l.label}</a>)}
+    {[...nav, ...navMore].slice(0, 5).map((l) => <a href={h(l.href)}>{l.label}</a>)}
+    <details class="more-m">
+      <summary>More <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6 8 10.5 12.5 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+      <div class="more-list">
+        {[...nav, ...navMore].slice(5).map((l) => <a href={h(l.href)}>{l.label}</a>)}
+      </div>
+    </details>
     <a class="btn btn-cream" href={h('#book')}>{site.cta}</a>
   </div>
 </header>
@@ -94,6 +100,13 @@ const h = (href: string) => (href.startsWith('#') ? `${base}${href}` : href);
     .sheet a:not(.btn) { font-size: 30px; font-weight: 300; letter-spacing: -0.02em; padding: 6px 0; }
     .sheet .btn { margin-top: 24px; align-self: flex-start; background: var(--mint); color: var(--navy); }
     .sheet a:not(.btn) { border-bottom: 1px solid rgb(255 255 255 / .1); }
+    .more-m summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+      font-size: 30px; font-weight: 300; letter-spacing: -0.02em; padding: 6px 0; border-bottom: 1px solid rgb(255 255 255 / .1); }
+    .more-m summary::-webkit-details-marker { display: none; }
+    .more-m .chev { width: 26px; height: 26px; color: var(--mint); transition: transform .3s var(--ease); }
+    .more-m[open] .chev { transform: rotate(180deg); }
+    .more-list { display: flex; flex-direction: column; padding: 6px 0 4px 16px; }
+    .sheet .more-list a { font-size: 20px; padding: 8px 0; color: rgb(255 255 255 / .82); }
     .hdr.menu-open .sheet { opacity: 1; visibility: visible; }
   }
 </style>
