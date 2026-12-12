@@ -18,15 +18,20 @@ import Icon from './Icon.astro';
         </div>
       </div>
 
-      <div class="extras" aria-label="Extras">
-        <p class="t-label soft">Extras</p>
+      <div class="extras" aria-label="Extras" data-extras>
+        <p class="t-label soft">Extras · tap to plan</p>
         {book.extras.map((x, i) => (
-          <article class="xcard" data-reveal style={`--d:${i * 0.08}s`}>
-            <span class="xn">{String(i + 1).padStart(2, '0')}</span>
-            <div>
-              <h3>{x.title}</h3>
-              <p class="t-small">{x.text}</p>
-              <button type="button" class="xask" data-extra={x.title}>Ask about this <Icon name="arrow" class="arrow" /></button>
+          <article class="xcard" data-reveal data-xcard={x.title} style={`--d:${i * 0.08}s`}>
+            <button type="button" class="xhead" aria-expanded="false" aria-controls={`x-${i}`}>
+              <span class="xn">{String(i + 1).padStart(2, '0')}</span>
+              <span class="xt"><span class="h">{x.title}</span><span class="t-small">{x.text}</span></span>
+              <span class="xplus" aria-hidden="true"><Icon name="plus" /></span>
+            </button>
+            <div class="xbody" id={`x-${i}`} hidden>
+              <p class="t-label soft">{x.pick}</p>
+              <div class="chips">{x.options.map((o) => <button type="button" class="chip" aria-pressed="false" data-opt={o}>{o}</button>)}</div>
+              <p class="t-small more">{x.more}</p>
+              <button type="button" class="toplan" data-toplan>See my plan <Icon name="arrow" class="arrow" /></button>
             </div>
           </article>
         ))}
@@ -34,11 +39,16 @@ import Icon from './Icon.astro';
 
       <form id="ask-tom" class="ask" aria-label="Ask Feda" data-reveal style="--d:.1s" onsubmit="event.preventDefault(); this.querySelector('[data-sent]').hidden=false;">
         <p class="t-label soft">Ask Feda</p>
-        <p class="t-title">a question first?</p>
-        <p class="t-small soft">About your dates</p>
+        <p class="t-title">plan your stay</p>
+        <div class="plan" aria-live="polite">
+          <div class="prow"><span class="t-label">Dates</span><span data-plan-dates class="ph">Pick them at the top of the page, or say below</span></div>
+          <div class="prow"><span class="t-label">Guests</span><span data-plan-guests class="ph">Not set</span></div>
+          <div class="prow col"><span class="t-label">Extras</span><ul data-plan-extras><li class="ph">None yet. Tap a card to add sightseeing, a manuscript read or a cooking class.</li></ul></div>
+        </div>
         <label class="field"><span class="t-label">Name</span><input name="name" placeholder="Your name" autocomplete="name" required /></label>
         <label class="field"><span class="t-label">Email</span><input name="email" type="email" placeholder="you@example.com" autocomplete="email" required /></label>
-        <label class="field grow"><span class="t-label">Message</span><textarea name="message" rows="4" placeholder="Anything Feda should know?"></textarea></label>
+        <label class="field grow"><span class="t-label">Anything else</span><textarea name="message" rows="3" placeholder="Questions, dietary needs, or places not on the list"></textarea></label>
+        <input type="hidden" name="plan" data-plan-field />
         <button class="btn btn-dark wide" type="submit">Send to Feda <Icon name="arrow" class="arrow" /></button>
         <p class="t-small soft" data-sent hidden>Thanks. (Demo form: not connected yet.)</p>
       </form>
@@ -68,17 +78,37 @@ import Icon from './Icon.astro';
   .field { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); }
   .field .t-label { font-size: 10px; color: var(--cream-muted); }
   .wide { width: 100%; justify-content: center; height: 46px; margin-top: 6px; }
-  /* extras: stacked cards */
+  /* extras: stacked cards that open into choices */
   .extras { display: flex; flex-direction: column; gap: 12px; }
   .extras > .t-label { padding: 4px 4px 2px; }
-  .xcard { display: flex; gap: 18px; align-items: flex-start; padding: 24px; border-radius: var(--radius); background: var(--rust-deep); border: 1px solid rgb(255 255 255 / .08); transition: transform .3s var(--ease-out), background .3s; }
-  .xcard:hover { transform: translateY(-2px); background: #3d4585; }
+  .xcard { border-radius: var(--radius); background: var(--rust-deep); border: 1px solid rgb(255 255 255 / .08); transition: background .3s, border-color .3s; }
+  .xcard:hover, .xcard.open { background: #3d4585; }
+  .xcard.has { border-color: rgb(214 60 66 / .7); }
+  .xhead { width: 100%; display: flex; gap: 18px; align-items: flex-start; padding: 22px 24px; text-align: left; color: inherit; }
   .xn { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; letter-spacing: .04em; background: var(--red); color: #fff; }
-  .xcard h3 { font-family: var(--font-head); font-size: 24px; font-weight: 400; letter-spacing: -0.01em; line-height: 1.2; margin: 6px 0 8px; }
-  .xcard .t-small { color: var(--cream-soft); }
-  .xask { margin-top: 14px; display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--cream); border-bottom: 1px solid rgb(255 255 255 / .35); padding-bottom: 2px; }
-  .xask :global(.arrow) { width: 12px; height: 12px; }
-  .xask:hover { border-color: var(--cream); }
+  .xt { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+  .xt .h { font-family: var(--font-head); font-size: 24px; font-weight: 400; letter-spacing: -0.01em; line-height: 1.2; margin-top: 6px; }
+  .xt .t-small { color: var(--cream-soft); }
+  .xplus { flex: none; width: 32px; height: 32px; margin-top: 4px; border-radius: 50%; display: grid; place-items: center; border: 1px solid rgb(255 255 255 / .3); transition: transform .3s var(--ease-out); }
+  .xplus :global(svg) { width: 14px; height: 14px; }
+  .xcard.open .xplus { transform: rotate(45deg); }
+  .xbody { padding: 0 24px 22px 82px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
+  .chip { font-size: 14px; padding: 8px 14px; border-radius: 999px; color: var(--cream); background: rgb(255 255 255 / .08); border: 1px solid rgb(255 255 255 / .22); transition: background .2s, border-color .2s; }
+  .chip:hover { border-color: rgb(255 255 255 / .5); }
+  .chip[aria-pressed='true'] { background: var(--red); border-color: var(--red); color: #fff; }
+  .chip[aria-pressed='true']::before { content: '✓ '; }
+  .more { color: var(--cream-muted); }
+  .toplan { display: none; margin-top: 14px; align-items: center; gap: 8px; font-size: 14px; color: var(--cream); border-bottom: 1px solid rgb(255 255 255 / .35); padding-bottom: 2px; }
+  .toplan :global(.arrow) { width: 12px; height: 12px; transform: rotate(90deg); }
+  @media (max-width: 1180px) { .toplan { display: inline-flex; } }
+  .plan { display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 12px; background: rgb(13 12 10 / .05); border: 1px dashed var(--ink-line); margin: 4px 0 4px; }
+  .prow { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; }
+  .prow.col { flex-direction: column; gap: 6px; }
+  .prow .t-label { font-size: 10px; color: var(--ink-soft); flex: none; padding-top: 2px; }
+  .prow ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+  .ph { color: rgb(13 12 10 / .45); }
+  @media (max-width: 720px) { .xbody { padding-left: 24px; } }
   .ask { background: var(--cream); color: var(--ink-text); }
   .ask .soft { color: var(--ink-soft); }
   .ask .field { border-color: var(--ink-line); background: var(--ink-field); }
@@ -100,21 +130,44 @@ import Icon from './Icon.astro';
 </style>
 
 <script>
-  // "Ask about this" starts a message to Feda in the form beside the cards
+  // Extras cards open into choices; every choice is mirrored into the "plan your stay" summary in the Ask Feda form.
   const ask = document.querySelector<HTMLFormElement>('#ask-tom');
-  const msg = ask?.querySelector<HTMLTextAreaElement>('textarea');
-  document.querySelectorAll<HTMLButtonElement>('[data-extra]').forEach((b) => b.addEventListener('click', () => {
-    if (!ask || !msg) return;
-    const line = `I'd like to ask about ${b.dataset.extra!.toLowerCase()}.`;
-    msg.value = msg.value.trim() ? `${msg.value.trim()}\n${line}` : line;
-    if (innerWidth < 1180) ask.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    ask.querySelector<HTMLInputElement>('input[name=name]')?.focus({ preventScroll: true });
-  }));
-  // dates picked in the header booking bar start the message too
+  const cards = [...document.querySelectorAll<HTMLElement>('[data-xcard]')];
+  const ul = ask?.querySelector<HTMLUListElement>('[data-plan-extras]');
+  const field = ask?.querySelector<HTMLInputElement>('[data-plan-field]');
+  const emptyLi = ul?.innerHTML || '';
+  const esc = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+  const sync = () => {
+    if (!ul || !field) return;
+    const rows = cards.map((c) => [c.dataset.xcard!, [...c.querySelectorAll<HTMLElement>('.chip[aria-pressed="true"]')].map((b) => b.dataset.opt!)] as const)
+      .filter(([, picks]) => picks.length);
+    cards.forEach((c) => c.classList.toggle('has', !!c.querySelector('.chip[aria-pressed="true"]')));
+    ul.innerHTML = rows.length ? rows.map(([t, p]) => `<li><strong>${esc(t)}:</strong> ${esc(p.join(', '))}</li>`).join('') : emptyLi;
+    const dates = ask!.querySelector('[data-plan-dates]')!, guests = ask!.querySelector('[data-plan-guests]')!;
+    field.value = [`Dates: ${dates.classList.contains('ph') ? 'not given' : dates.textContent}`, `Guests: ${guests.classList.contains('ph') ? 'not given' : guests.textContent}`,
+      ...rows.map(([t, p]) => `${t}: ${p.join(', ')}`)].join('\n');
+  };
+  cards.forEach((c) => {
+    const head = c.querySelector<HTMLButtonElement>('.xhead')!, body = c.querySelector<HTMLElement>('.xbody')!;
+    head.addEventListener('click', () => {
+      const open = head.getAttribute('aria-expanded') !== 'true';
+      head.setAttribute('aria-expanded', String(open)); body.hidden = !open; c.classList.toggle('open', open);
+    });
+    c.querySelectorAll<HTMLButtonElement>('.chip').forEach((b) => b.addEventListener('click', () => {
+      b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); sync();
+    }));
+  });
+  // narrow screens: the plan sits below the cards
+  document.querySelectorAll('[data-toplan]').forEach((b) => b.addEventListener('click', () => ask?.scrollIntoView({ behavior: 'smooth', block: 'start' })));
+  // dates picked in the header booking bar fill the plan too
   addEventListener('sunono:dates', (e) => {
-    if (!msg) return;
+    if (!ask) return;
     const d = (e as CustomEvent).detail;
     const when = new Date(d.arrive + 'T12:00').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'long' });
-    msg.value = `We'd like to stay from ${when} for ${d.nights} night${d.nights === 1 ? '' : 's'}, ${d.guests} guest${d.guests === 1 ? '' : 's'}.`;
+    const dt = ask.querySelector('[data-plan-dates]')!, g = ask.querySelector('[data-plan-guests]')!;
+    dt.textContent = `From ${when}, ${d.nights} night${d.nights === 1 ? '' : 's'}`; dt.classList.remove('ph');
+    g.textContent = `${d.guests} guest${d.guests === 1 ? '' : 's'}`; g.classList.remove('ph');
+    sync();
   });
+  sync();
 </script>
