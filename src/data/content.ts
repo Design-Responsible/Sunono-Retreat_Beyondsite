@@ -193,8 +193,11 @@ export const guestbook = {
 };
 
 // Events calendar. EXAMPLE entries only, so the calendar can be reviewed: replace them with Feda's real
-// events (or empty the list) before launch. Each sign-up is sent through the Netlify form "event-signup".
+// events (or empty the list) before launch.
+// Sign-ups go to the CRM's Google Sheet ("Sunono retreat sign-ups") through the same Apps Script web app
+// the CRM interest form at crm.designresponsible.com uses. Nothing in the CRM repo is changed for this.
 export const events = {
+  crmEndpoint: 'https://script.google.com/macros/s/AKfycbxe8K3fXB0xMnCe8Sao2ewnQTqOucxJ7BYe2k3mVg1N8FD0kFMe1LzlaJa4BUL_vvM5/exec',
   title: ['what’s on', 'at the house'],
   intro: 'Retreats, readings and workshops through the year. Tap a date to see the details and save your place.',
   list: [

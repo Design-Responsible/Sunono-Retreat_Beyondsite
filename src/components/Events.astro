@@ -31,10 +31,8 @@ import Icon from './Icon.astro';
     <h3 class="t" data-ev-title></h3>
     <p class="when" data-ev-when></p>
     <p class="blurb" data-ev-blurb></p>
-    <form name="event-signup" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-ev-form>
-      <input type="hidden" name="form-name" value="event-signup" />
-      <input type="hidden" name="event" data-ev-field />
-      <p hidden><label>Leave this empty <input name="bot-field" /></label></p>
+    <form data-ev-form novalidate>
+      <div aria-hidden="true" class="trap"><label>Leave this empty <input name="_gotcha" tabindex="-1" autocomplete="off" /></label></div>
       <p class="lab">Save your place</p>
       <label class="f"><span>Name</span><input name="name" required autocomplete="name" /></label>
       <label class="f"><span>Email</span><input name="email" type="email" required autocomplete="email" /></label>
@@ -42,10 +40,12 @@ import Icon from './Icon.astro';
       <label class="f wide"><span>Anything Feda should know?</span><textarea name="note" rows="2"></textarea></label>
       <button class="btn btn-cream go" type="submit">Sign up <Icon name="arrow" class="arrow" /></button>
       <p class="msg" data-ev-msg role="status"></p>
+      <p class="alt">Your details go only to Feda, to arrange this event.</p>
       <p class="alt">Or message Feda on <a href={site.whatsapp} target="_blank" rel="noopener">WhatsApp</a>.</p>
     </form>
   </dialog>
   <script type="application/json" data-ev-json set:html={JSON.stringify(events.list)} />
+  <script type="application/json" data-ev-endpoint set:html={JSON.stringify(events.crmEndpoint)} />
 </section>
 
 <style>
@@ -113,6 +113,7 @@ import Icon from './Icon.astro';
   .msg { grid-column: 1 / -1; font-size: 14px; min-height: 1em; }
   .alt { grid-column: 1 / -1; font-size: 13px; color: rgb(255 255 255 / .7); }
   .alt a { text-decoration: underline; color: #fff; }
+  .trap { position: absolute; left: -9999px; }
 
   @media (max-width: 900px) {
     .head { grid-template-columns: 1fr; }
@@ -136,6 +137,8 @@ import Icon from './Icon.astro';
     const prev = sec.querySelector<HTMLButtonElement>('[data-cal-prev]')!, next = sec.querySelector<HTMLButtonElement>('[data-cal-next]')!;
     const dlg = sec.querySelector<HTMLDialogElement>('[data-ev-dialog]')!, form = sec.querySelector<HTMLFormElement>('[data-ev-form]')!;
     const msg = sec.querySelector<HTMLElement>('[data-ev-msg]')!;
+    const endpoint: string = JSON.parse(sec.querySelector('[data-ev-endpoint]')!.textContent || '""');
+    let current: Ev | null = null;
     const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     const parse = (s: string) => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
     const fmt = (s: string, o: Intl.DateTimeFormatOptions) => parse(s).toLocaleDateString('en-GB', o);
@@ -185,7 +188,7 @@ import Icon from './Icon.astro';
         : fmt(e.date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
       sec.querySelector('[data-ev-when]')!.textContent = e.time ? `${range} · ${e.time}` : range;
       sec.querySelector('[data-ev-blurb]')!.textContent = e.blurb || '';
-      sec.querySelector<HTMLInputElement>('[data-ev-field]')!.value = `${e.title} (${e.date})`;
+      current = e;
       msg.textContent = ''; form.querySelector<HTMLButtonElement>('.go')!.disabled = false;
       dlg.showModal();
     };
@@ -200,13 +203,35 @@ import Icon from './Icon.astro';
 
     form.addEventListener('submit', async (ev) => {
       ev.preventDefault();
-      const btn = form.querySelector<HTMLButtonElement>('.go')!; btn.disabled = true; msg.textContent = 'Sending…';
+      const f = new FormData(form);
+      const name = String(f.get('name') || '').trim(), email = String(f.get('email') || '').trim();
+      if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { msg.textContent = 'Please add your name and a valid email.'; return; }
+      const btn = form.querySelector<HTMLButtonElement>('.go')!;
+      const thanks = () => { msg.textContent = 'Thank you. Your place is requested, and Feda will be in touch to confirm.'; form.reset(); };
+      if (f.get('_gotcha')) { thanks(); return; } // spam trap
+      if (!current || !endpoint) { msg.textContent = 'Sign-ups aren’t switched on yet. Please message Feda on WhatsApp.'; return; }
+      btn.disabled = true; msg.textContent = 'Sending…';
+      // same fields the CRM interest form sends, so each sign-up lands as a row in the CRM sheet
+      const when = current.end && current.end !== current.date ? `${current.date} to ${current.end}` : current.date;
+      const entry: Record<string, string> = {
+        name, email, phone: '', city: '', role: '',
+        interests: `Event sign-up: ${current.title}`,
+        writes: '', stage: '',
+        timing: `${when}${current.time ? ' · ' + current.time : ''}`,
+        optin: 'No',
+        note: `Places: ${f.get('places') || 1}${f.get('note') ? '. ' + String(f.get('note')).trim() : ''}`,
+        submittedAt: new Date().toISOString(),
+        source: `${location.hostname || 'website'} events`,
+      };
       try {
-        const body = new URLSearchParams(new FormData(form) as unknown as Record<string, string>).toString();
-        const r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body });
+        const body = new FormData();
+        Object.entries(entry).forEach(([k, v]) => body.append(k, v));
+        body.append('_subject', `Event sign-up: ${current.title} · ${name}`);
+        const r = await fetch(endpoint, { method: 'POST', body, headers: { Accept: 'application/json' } });
         if (!r.ok) throw new Error(String(r.status));
-        msg.textContent = 'Thank you. Your place is requested, and Feda will be in touch to confirm.';
-        form.reset();
+        const out = await r.json().catch(() => ({}));
+        if (out && out.ok === false) throw new Error(out.error || 'rejected');
+        thanks();
       } catch {
         msg.textContent = 'That didn’t send. Please try again, or message Feda on WhatsApp.'; btn.disabled = false;
       }
