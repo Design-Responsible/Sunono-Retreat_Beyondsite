@@ -72,7 +72,7 @@ export const house = {
     ['Meals', 'home-cooked, at the drawing-room table'],
     ['The estate', '15 hectares, a private lake'],
     ['BBQ hut', 'Scandinavian-style, by firelight'],
-    ['Evenings', 'an open fire, a library, no TV'],
+    ['Evenings', 'an indoor fireplace, a library, no TV'],
     ['Your host', 'Feda, Superhost, replies within the hour'],
     ['Arriving', 'from 15:00, self check-in'],
     ['Practical', 'free parking, wi-fi, desks to work at'],
