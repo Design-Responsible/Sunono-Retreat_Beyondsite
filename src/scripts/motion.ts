@@ -200,7 +200,16 @@ $$<HTMLFormElement>('[data-hero-book]').forEach((f) => {
   f.addEventListener('submit', (e) => {
     e.preventDefault();
     // booking page set in content.ts (site.bookingUrl): go straight there
-    if (f.dataset.booking) { location.href = f.dataset.booking; return; }
+    // and carry the chosen dates and guests along, so the booking form there can fill them in
+    if (f.dataset.booking) {
+      const u = new URL(f.dataset.booking, location.href);
+      const us = (v: string) => { const [y, m, d] = v.split('-'); return `${m}/${d}/${y}`; }; // that form's date format: mm/dd/yyyy
+      if (inp.value) u.searchParams.set('arrive', us(inp.value));
+      if (out.value) u.searchParams.set('leave', us(out.value));
+      u.searchParams.set('guests', String(guests));
+      u.searchParams.set('request', 'Book');
+      location.href = u.toString(); return;
+    }
     if (!inp.valueAsDate) { try { inp.showPicker(); } catch { inp.focus(); } return; }
     const nights = Math.round((out.valueAsDate!.getTime() - inp.valueAsDate.getTime()) / 864e5);
     dispatchEvent(new CustomEvent('sunono:dates', { detail: { arrive: inp.value, nights, guests } }));
