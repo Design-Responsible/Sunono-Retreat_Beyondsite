@@ -16,6 +16,12 @@ import Icon from './Icon.astro';
           <img src={guestbook.host.photo} alt="Feda Shtia, the host" loading="lazy" />
           <div><p>{book.host[0]}</p><p class="t-label">{book.host[1]}</p></div>
         </div>
+        <div class="groups" data-reveal>
+          <p class="t-label soft">Big groups</p>
+          <p class="gh">Groups of 6 or more</p>
+          <p class="t-small">Write to us to learn more about availability and packages.</p>
+          <button type="button" class="xask" data-group-ask>Write to us <Icon name="arrow" class="arrow" /></button>
+        </div>
       </div>
 
       <div class="extras" aria-label="Extras" data-extras>
@@ -80,6 +86,12 @@ import Icon from './Icon.astro';
   .field { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); }
   .field .t-label { font-size: 10px; color: var(--cream-muted); }
   .wide { width: 100%; justify-content: center; height: 46px; margin-top: 6px; }
+  .groups { max-width: 340px; padding: 20px 22px; border-radius: var(--radius); border: 1px dashed rgb(255 255 255 / .3); display: flex; flex-direction: column; gap: 6px; }
+  .groups .gh { font-family: var(--font-head); font-size: 22px; font-weight: 400; letter-spacing: -0.01em; }
+  .groups .t-small { color: var(--cream-soft); }
+  .xask { margin-top: 8px; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--cream); border-bottom: 1px solid rgb(255 255 255 / .35); padding-bottom: 2px; }
+  .xask :global(.arrow) { width: 12px; height: 12px; }
+  .xask:hover { border-color: var(--cream); }
   /* extras: stacked cards that open into choices */
   .extras { display: flex; flex-direction: column; gap: 12px; }
   .extras > .t-label { padding: 4px 4px 2px; }
@@ -193,6 +205,14 @@ import Icon from './Icon.astro';
   });
   din?.addEventListener('change', sync); dout?.addEventListener('change', sync);
   ask?.querySelectorAll<HTMLButtonElement>('[data-plan-g]').forEach((b) => b.addEventListener('click', () => { guests = Math.min(4, Math.max(1, guests + +b.dataset.planG!)); sync(); }));
+  // big groups: start the message for them
+  document.querySelector('[data-group-ask]')?.addEventListener('click', () => {
+    const t = ask?.querySelector<HTMLTextAreaElement>('textarea[name=message]'); if (!t || !ask) return;
+    const line = 'We’re a group of 6 or more and would like to know about availability and packages.';
+    if (!t.value.includes(line)) t.value = t.value.trim() ? `${line}\n${t.value.trim()}` : line;
+    ask.scrollIntoView({ behavior: 'smooth', block: innerWidth < 1180 ? 'start' : 'nearest' });
+    ask.querySelector<HTMLInputElement>('input[name=name]')?.focus({ preventScroll: true });
+  });
   // narrow screens: the plan sits below the cards
   document.querySelectorAll('[data-toplan]').forEach((b) => b.addEventListener('click', () => ask?.scrollIntoView({ behavior: 'smooth', block: 'start' })));
   // dates picked in the header booking bar fill the plan too
