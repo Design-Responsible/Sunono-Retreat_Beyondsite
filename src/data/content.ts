@@ -28,7 +28,7 @@ export const nav = [
 export const navMore = [
   { label: 'The Rooms', href: '#plan' },
   { label: 'Nearby', href: '#nearby' },
-  { label: 'Good to Know', href: '#know' },
+  { label: 'FAQs', href: '#know' },
   { label: 'Extras & Contact', href: '#book' },
   { label: 'More Photos', href: '/gallery' },
   { label: 'Message Feda', href: '#ask-tom' },
@@ -258,7 +258,7 @@ export const closer = {
 };
 
 export const footer = {
-  house: [['The House', '#house'], ['The Rooms', '#plan'], ['Gallery', '#gallery'], ['Amenities', '#amenities'], ['Location', '#location'], ['Good to Know', '#know']],
+  house: [['The House', '#house'], ['The Rooms', '#plan'], ['Gallery', '#gallery'], ['Amenities', '#amenities'], ['Location', '#location'], ['FAQs', '#know']],
   tagline: 'Where stories find their wings',
   socials: [['Instagram', 'https://www.instagram.com/sunono.retreat/'], ['Facebook', 'https://www.facebook.com/profile.php?id=61596677361354']],
   // Google Maps driving times to KY13 0PD, checked 10 Dec 2026 (Edinburgh 53 min, Airport 37 min, Glasgow 54 min), rounded up.

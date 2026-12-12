@@ -3,8 +3,9 @@ import { site, nav, navMore } from '../data/content';
 import Icon from './Icon.astro';
 const base = Astro.url.pathname === '/' ? '' : '/';
 const h = (href: string) => (href.startsWith('#') ? `${base}${href}` : href);
-// Phone/iPad menu: Events in the top five, Reviews first under More
-const mobileNav = (() => { const all = [...nav, ...navMore]; const r = all.findIndex((l) => l.label === 'Reviews'); const e = all.findIndex((l) => l.label === 'Events'); if (r > -1 && e > -1) { const [ev] = all.splice(e, 1); all.splice(r, 0, ev); } return all; })();
+// Phone/iPad menu: top five, then the rest under More
+const mobileOrder = ['The House', 'Gallery', 'Amenities', 'FAQs', 'Events', 'Location', 'Reviews'];
+const mobileNav = (() => { const all = [...nav, ...navMore]; const rank = (l) => { const i = mobileOrder.indexOf(l.label); return i < 0 ? 99 : i; }; return all.map((l, i) => ({ l, i })).sort((a, b) => rank(a.l) - rank(b.l) || a.i - b.i).map((x) => x.l); })();
 ---
 <header class="hdr" data-header>
   <div class="shade" aria-hidden="true"></div>
