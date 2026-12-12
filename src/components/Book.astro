@@ -41,8 +41,10 @@ import Icon from './Icon.astro';
         <p class="t-label soft">Ask Feda</p>
         <p class="t-title">plan your stay</p>
         <div class="plan" aria-live="polite">
-          <div class="prow"><span class="t-label">Dates</span><span data-plan-dates class="ph">Pick them at the top of the page, or say below</span></div>
-          <div class="prow"><span class="t-label">Guests</span><span data-plan-guests class="ph">Not set</span></div>
+          <div class="prow col"><span class="t-label">Dates</span>
+            <div class="dates"><label><span>Arrive</span><input type="date" name="arrive" data-plan-in /></label><label><span>Leave</span><input type="date" name="leave" data-plan-out /></label></div></div>
+          <div class="prow"><span class="t-label">Guests</span>
+            <div class="gst"><button type="button" data-plan-g="-1" aria-label="One guest fewer"><Icon name="minus" /></button><output data-plan-guests>2</output><button type="button" data-plan-g="1" aria-label="One guest more"><Icon name="plus" /></button></div></div>
           <div class="prow col"><span class="t-label">Extras</span><ul data-plan-extras><li class="ph">None yet. Tap a card to add sightseeing, a manuscript read or a cooking class.</li></ul></div>
         </div>
         <label class="field"><span class="t-label">Name</span><input name="name" placeholder="Your name" autocomplete="name" required /></label>
@@ -108,6 +110,17 @@ import Icon from './Icon.astro';
   .prow .t-label { font-size: 10px; color: var(--ink-soft); flex: none; padding-top: 2px; }
   .prow ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
   .ph { color: rgb(13 12 10 / .45); }
+  .dates { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .dates label { min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; border-radius: 10px; background: rgb(255 255 255 / .55); border: 1px solid var(--ink-line); font-size: 11px; color: var(--ink-soft); }
+  .dates input { width: 100%; border: 0; background: transparent; font: inherit; font-size: 14px; color: var(--ink-text); padding: 0; min-width: 0; }
+  .gst { display: flex; align-items: center; gap: 12px; }
+  .gst button { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--navy); color: #fff; }
+  .gst button :global(svg) { width: 12px; height: 12px; }
+  .gst output { min-width: 1.5ch; text-align: center; font-size: 15px; color: var(--ink-text); }
+  .prow :global(.pick) { display: inline-flex; align-items: center; gap: 4px; margin: 0 4px 4px 0; padding: 3px 4px 3px 10px; border-radius: 999px; background: rgb(214 60 66 / .12); font-size: 13px; }
+  .prow :global(.pick button) { width: 20px; height: 20px; border-radius: 50%; line-height: 1; color: var(--red); font-size: 15px; }
+  .prow :global(.pick button:hover) { background: rgb(214 60 66 / .15); }
+  .prow :global(li strong) { display: block; font-weight: 500; margin: 2px 0 4px; }
   @media (max-width: 720px) { .xbody { padding-left: 24px; } }
   .ask { background: var(--cream); color: var(--ink-text); }
   .ask .soft { color: var(--ink-soft); }
@@ -130,22 +143,32 @@ import Icon from './Icon.astro';
 </style>
 
 <script>
-  // Extras cards open into choices; every choice is mirrored into the "plan your stay" summary in the Ask Feda form.
+  // Extras cards open into choices; choices, dates and guests make the "plan your stay" summary, all editable here.
   const ask = document.querySelector<HTMLFormElement>('#ask-tom');
   const cards = [...document.querySelectorAll<HTMLElement>('[data-xcard]')];
   const ul = ask?.querySelector<HTMLUListElement>('[data-plan-extras]');
   const field = ask?.querySelector<HTMLInputElement>('[data-plan-field]');
+  const din = ask?.querySelector<HTMLInputElement>('[data-plan-in]'), dout = ask?.querySelector<HTMLInputElement>('[data-plan-out]');
+  const gOut = ask?.querySelector<HTMLOutputElement>('[data-plan-guests]');
   const emptyLi = ul?.innerHTML || '';
+  let guests = 2;
   const esc = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+  const iso = (d: Date) => d.toISOString().slice(0, 10);
+  const today = iso(new Date());
+  if (din && dout) { din.min = today; dout.min = today; }
+  const nice = (v: string) => new Date(v + 'T12:00').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' });
   const sync = () => {
-    if (!ul || !field) return;
+    if (!ul || !field || !din || !dout || !gOut) return;
+    if (din.value) { const m = new Date(din.value + 'T12:00'); m.setDate(m.getDate() + 1); dout.min = iso(m); if (dout.value && dout.value <= din.value) dout.value = iso(m); }
+    gOut.textContent = String(guests);
     const rows = cards.map((c) => [c.dataset.xcard!, [...c.querySelectorAll<HTMLElement>('.chip[aria-pressed="true"]')].map((b) => b.dataset.opt!)] as const)
       .filter(([, picks]) => picks.length);
     cards.forEach((c) => c.classList.toggle('has', !!c.querySelector('.chip[aria-pressed="true"]')));
-    ul.innerHTML = rows.length ? rows.map(([t, p]) => `<li><strong>${esc(t)}:</strong> ${esc(p.join(', '))}</li>`).join('') : emptyLi;
-    const dates = ask!.querySelector('[data-plan-dates]')!, guests = ask!.querySelector('[data-plan-guests]')!;
-    field.value = [`Dates: ${dates.classList.contains('ph') ? 'not given' : dates.textContent}`, `Guests: ${guests.classList.contains('ph') ? 'not given' : guests.textContent}`,
-      ...rows.map(([t, p]) => `${t}: ${p.join(', ')}`)].join('\n');
+    ul.innerHTML = rows.length
+      ? rows.map(([t, p]) => `<li><strong>${esc(t)}</strong>${p.map((o) => `<span class="pick">${esc(o)}<button type="button" data-unpick="${esc(t)}|${esc(o)}" aria-label="Remove ${esc(o)}">×</button></span>`).join('')}</li>`).join('')
+      : emptyLi;
+    const dates = din.value ? `${nice(din.value)}${dout.value ? ' to ' + nice(dout.value) : ''}` : 'not given';
+    field.value = [`Dates: ${dates}`, `Guests: ${guests}`, ...rows.map(([t, p]) => `${t}: ${p.join(', ')}`)].join('\n');
   };
   cards.forEach((c) => {
     const head = c.querySelector<HTMLButtonElement>('.xhead')!, body = c.querySelector<HTMLElement>('.xbody')!;
@@ -157,16 +180,23 @@ import Icon from './Icon.astro';
       b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); sync();
     }));
   });
+  // remove a pick straight from the plan
+  ul?.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('[data-unpick]'); if (!b) return;
+    const [card, opt] = b.dataset.unpick!.split('|');
+    cards.find((c) => c.dataset.xcard === card)?.querySelector<HTMLElement>(`.chip[data-opt="${CSS.escape(opt)}"]`)?.setAttribute('aria-pressed', 'false');
+    sync();
+  });
+  din?.addEventListener('change', sync); dout?.addEventListener('change', sync);
+  ask?.querySelectorAll<HTMLButtonElement>('[data-plan-g]').forEach((b) => b.addEventListener('click', () => { guests = Math.min(4, Math.max(1, guests + +b.dataset.planG!)); sync(); }));
   // narrow screens: the plan sits below the cards
   document.querySelectorAll('[data-toplan]').forEach((b) => b.addEventListener('click', () => ask?.scrollIntoView({ behavior: 'smooth', block: 'start' })));
   // dates picked in the header booking bar fill the plan too
   addEventListener('sunono:dates', (e) => {
-    if (!ask) return;
+    if (!din || !dout) return;
     const d = (e as CustomEvent).detail;
-    const when = new Date(d.arrive + 'T12:00').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'long' });
-    const dt = ask.querySelector('[data-plan-dates]')!, g = ask.querySelector('[data-plan-guests]')!;
-    dt.textContent = `From ${when}, ${d.nights} night${d.nights === 1 ? '' : 's'}`; dt.classList.remove('ph');
-    g.textContent = `${d.guests} guest${d.guests === 1 ? '' : 's'}`; g.classList.remove('ph');
+    din.value = d.arrive; const o = new Date(d.arrive + 'T12:00'); o.setDate(o.getDate() + d.nights); dout.value = iso(o);
+    guests = Math.min(4, Math.max(1, d.guests));
     sync();
   });
   sync();
