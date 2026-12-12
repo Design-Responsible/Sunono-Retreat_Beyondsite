@@ -244,12 +244,6 @@ export const book = {
     { title: 'Cooking classes by Feda', text: 'Cook alongside Feda and learn the dishes from the dinner table. Tap to add it to your plan.', options: [] },
   ],
   host: ['Feda Shtia · your host', 'WhatsApp +44 7379 842287'],
-  day: [
-    { time: '07:00', caption: 'mist through the gums', src: '/images/sky.jpg' },
-    { time: '11:00', caption: 'rain on the window seat', src: '/images/wing.jpg' },
-    { time: '17:00', caption: 'the bath, before dinner', src: '/images/lake.jpg' },
-    { time: '21:00', caption: 'the fire, late', src: '/images/house.jpg' },
-  ],
 };
 
 export const closer = {
