@@ -8,7 +8,7 @@
 
 export const site = {
   name: 'sunono', // footer giant name; header uses the logo image
-  cta: 'Experience with us', // header button
+  cta: 'Check availability', // header button: tested hotel and rental wording
   email: 'feda@sunono.scot',
   phone: '+44 7379 842287',
   whatsapp: 'https://wa.me/447379842287',
