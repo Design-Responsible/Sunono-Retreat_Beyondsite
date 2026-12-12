@@ -1,13 +1,23 @@
 ---
-import { site, nav, navMore } from '../data/content';
+import { site, nav, navMore, promo } from '../data/content';
 import Icon from './Icon.astro';
 const base = Astro.url.pathname === '/' ? '' : '/';
 const h = (href: string) => (href.startsWith('#') ? `${base}${href}` : href);
+// header button: the booking engine once its address is set, else the plan-your-stay form
+const bookHref = site.bookingUrl || h('#ask-tom');
+const showPromo = promo.active && promo.text;
+const promoHref = promo.href || site.bookingUrl || h('#ask-tom');
 // Phone/iPad menu: top five, then the rest under More
 const mobileOrder = ['The House', 'Gallery', 'Amenities', 'FAQs', 'Events', 'Location', 'Reviews'];
 const mobileNav = (() => { const all = [...nav, ...navMore]; const rank = (l) => { const i = mobileOrder.indexOf(l.label); return i < 0 ? 99 : i; }; return all.map((l, i) => ({ l, i })).sort((a, b) => rank(a.l) - rank(b.l) || a.i - b.i).map((x) => x.l); })();
 ---
 <header class="hdr" data-header>
+  {showPromo && (
+    <div class="promo" data-promo={promo.id} hidden>
+      <p>{promo.text}{promo.linkLabel && <a href={promoHref}>{promo.linkLabel} <Icon name="arrow" /></a>}</p>
+      <button type="button" class="promo-x" aria-label="Close offer" data-promo-x><Icon name="close" /></button>
+    </div>
+  )}
   <div class="shade" aria-hidden="true"></div>
   <div class="bar">
     <a class="word" href="/" aria-label="Sunono Retreat, home"><img src="/brand/logo-light.png" alt="Sunono Retreat" width="776" height="275" /></a>
@@ -22,7 +32,7 @@ const mobileNav = (() => { const all = [...nav, ...navMore]; const rank = (l) =>
       </div>
       </div>
     </nav>
-    <a class="book" href={h('#book')}>
+    <a class="book" href={bookHref}>
       <span class="go">{site.cta}</span>
     </a>
     <button class="burger" aria-label="Open menu" aria-expanded="false" data-burger><Icon name="menu" class="i-open" /><Icon name="close" class="i-close" /></button>
@@ -35,11 +45,34 @@ const mobileNav = (() => { const all = [...nav, ...navMore]; const rank = (l) =>
         {mobileNav.slice(5).map((l) => <a href={h(l.href)}>{l.label}</a>)}
       </div>
     </details>
-    <a class="btn btn-cream" href={h('#book')}>{site.cta}</a>
+    <a class="btn btn-cream" href={bookHref}>{site.cta}</a>
   </div>
 </header>
 
+<script>
+  // offer strip: shown until the visitor closes it (remembered per offer)
+  const p = document.querySelector<HTMLElement>('[data-promo]');
+  if (p) {
+    const key = 'sunono-promo-closed', id = p.dataset.promo!;
+    let closed = false; try { closed = localStorage.getItem(key) === id; } catch {}
+    if (!closed) { p.hidden = false; document.documentElement.classList.add('has-promo'); }
+    p.querySelector('[data-promo-x]')?.addEventListener('click', () => {
+      p.hidden = true; document.documentElement.classList.remove('has-promo');
+      try { localStorage.setItem(key, id); } catch {}
+    });
+  }
+</script>
+
 <style>
+  .promo { position: relative; z-index: 2; display: flex; align-items: center; justify-content: center; gap: 12px;
+    min-height: 40px; padding: 8px 52px; background: var(--mint); color: var(--navy); font-size: 14px; line-height: 1.35; text-align: center; }
+  .promo[hidden] { display: none; }
+  .promo p { margin: 0; }
+  .promo a { margin-left: 10px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; }
+  .promo a :global(svg) { width: 14px; height: 14px; }
+  .promo-x { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; color: var(--navy); }
+  .promo-x :global(svg) { width: 16px; height: 16px; }
+  .promo-x:hover { background: rgb(40 47 100 / .08); }
   .hdr { position: fixed; inset: 0 0 auto 0; z-index: 50; }
   /* solid navy bar from the top of the page */
   .shade { position: absolute; inset: 0; pointer-events: none; opacity: 1; transition: opacity .4s;
@@ -111,5 +144,6 @@ const mobileNav = (() => { const all = [...nav, ...navMore]; const rank = (l) =>
     .more-list { display: flex; flex-direction: column; padding: 6px 0 4px 16px; }
     .sheet .more-list a { font-size: 20px; padding: 8px 0; color: rgb(255 255 255 / .82); }
     .hdr.menu-open .sheet { opacity: 1; visibility: visible; }
+    :global(.has-promo) .sheet { padding-top: 140px; }
   }
 </style>

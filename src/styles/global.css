@@ -146,3 +146,4 @@ p, h1, h2, h3 { margin: 0; font-weight: inherit; }
 }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 #ask-tom { scroll-margin-top: 96px; }
+.has-promo #ask-tom, .has-promo section[id] { scroll-margin-top: 140px; }

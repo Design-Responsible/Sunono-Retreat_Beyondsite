@@ -15,6 +15,21 @@ export const site = {
   address: ['Fossoway Lodge, Carnbo', 'Kinross KY13 0PD'],
   mapUrl: 'https://www.google.com/maps/search/?api=1&query=Fossoway+Lodge+Carnbo+Kinross+KY13+0PD',
   priceFrom: 'from $420 / night',
+  // The booking engine. Paste its address here and the header and menu
+  // "Check availability" buttons go straight to it. Empty = they scroll to
+  // the "plan your stay" form instead.
+  bookingUrl: '',
+};
+
+// Direct-booking offer strip across the top of every page.
+// Switch on with active: true. Nothing shows while it is false.
+// Write the real offer only: no invented discounts.
+export const promo = {
+  active: false,
+  text: '', // e.g. the offer for booking direct, for new or returning guests
+  linkLabel: 'Book direct', // button text; leave empty for no button
+  href: '', // empty = uses site.bookingUrl
+  id: 'promo-1', // change this for each new offer so people who closed the last one see it
 };
 
 export const nav = [
