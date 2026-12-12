@@ -16,7 +16,6 @@ import Icon from './Icon.astro';
           <img src={guestbook.host.photo} alt="Feda Shtia, the host" loading="lazy" />
           <div><p>{book.host[0]}</p><p class="t-label">{book.host[1]}</p></div>
         </div>
-        <div class="pills" data-reveal>{book.pills.map((p) => <p class="pill">{p}</p>)}</div>
       </div>
 
       <form class="price" aria-label="Price for your dates" data-price={book.price} data-fees={JSON.stringify(book.fees)} data-reveal onsubmit="return false">
@@ -74,8 +73,6 @@ import Icon from './Icon.astro';
   .host { display: flex; gap: 16px; align-items: center; }
   .host img { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; }
   .host .t-label { color: var(--cream-muted); margin-top: 4px; }
-  .pills { display: flex; flex-wrap: wrap; gap: 8px; max-width: 320px; }
-  .pills .pill { background: rgb(239 230 211 / .1); }
   .price, .ask { border-radius: var(--radius); padding: 28px; display: flex; flex-direction: column; gap: 12px; }
   .price { background: var(--rust-deep); }
   .soft { color: var(--cream-muted); }
