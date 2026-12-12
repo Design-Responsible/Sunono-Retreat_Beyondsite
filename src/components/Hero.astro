@@ -1,5 +1,5 @@
 ---
-import { hero } from '../data/content';
+import { hero, site } from '../data/content';
 import Icon from './Icon.astro';
 const SLATS = 12;
 ---
@@ -21,7 +21,7 @@ const SLATS = 12;
     <ul class="hl" aria-label="At a glance">
       {hero.highlights.map((f) => <li>{f}</li>)}
     </ul>
-    <form class="bk" aria-label="Check availability" data-hero-book data-min={hero.booking.minNights} data-max={hero.booking.maxNights} data-guests-max={hero.booking.maxGuests}>
+    <form class="bk" aria-label="Check availability" data-hero-book data-booking={site.bookingUrl || undefined} data-min={hero.booking.minNights} data-max={hero.booking.maxNights} data-guests-max={hero.booking.maxGuests}>
       <p class="card-h">Plan your stay</p>
       <label class="f">
         <span class="k">Check-in</span>

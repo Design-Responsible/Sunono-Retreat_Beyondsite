@@ -199,6 +199,8 @@ $$<HTMLFormElement>('[data-hero-book]').forEach((f) => {
   [inp, out].forEach((i) => i.addEventListener('click', () => { try { i.showPicker(); } catch {} }));
   f.addEventListener('submit', (e) => {
     e.preventDefault();
+    // booking page set in content.ts (site.bookingUrl): go straight there
+    if (f.dataset.booking) { location.href = f.dataset.booking; return; }
     if (!inp.valueAsDate) { try { inp.showPicker(); } catch { inp.focus(); } return; }
     const nights = Math.round((out.valueAsDate!.getTime() - inp.valueAsDate.getTime()) / 864e5);
     dispatchEvent(new CustomEvent('sunono:dates', { detail: { arrive: inp.value, nights, guests } }));
