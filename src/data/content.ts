@@ -29,7 +29,7 @@ export const navMore = [
   { label: 'The Rooms', href: '#plan' },
   { label: 'Nearby', href: '#nearby' },
   { label: 'Good to Know', href: '#know' },
-  { label: 'Pricing & Contact', href: '#book' },
+  { label: 'Extras & Contact', href: '#book' },
   { label: 'More Photos', href: '/gallery' },
   { label: 'Message Feda', href: '#ask-tom' },
 ];
@@ -232,11 +232,14 @@ export const know = {
 
 export const book = {
   title: 'stay a while',
-  intro: 'Pick your dates and guests for an estimate. Questions first? Ask Feda.',
+  intro: 'Add a little more to your stay. Ask Feda about any of these, or about your dates.',
+  // Extras offered at the house. No prices here until Feda confirms them.
+  extras: [
+    { title: 'Sightseeing', text: 'Days out to the gorge, the castles and Loch Leven, planned around your stay.' },
+    { title: 'Manuscript reading & review', text: 'Bring your pages. Feda can read your work and talk it through with you.' },
+    { title: 'Cooking classes', text: 'Cook alongside Feda and learn the dishes from the dinner table.' },
+  ],
   host: ['Feda Shtia · your host', 'WhatsApp +44 7379 842287'],
-  pills: ['from $420 / night', '2 nights minimum', 'up to 4 guests', 'Free cancellation to 14 days'],
-  price: 420,
-  fees: [['Cleaning', 95], ['Linen and towels', 30], ['Firewood', 45]],
   day: [
     { time: '07:00', caption: 'mist through the gums', src: '/images/sky.jpg' },
     { time: '11:00', caption: 'rain on the window seat', src: '/images/wing.jpg' },

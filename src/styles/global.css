@@ -145,4 +145,4 @@ p, h1, h2, h3 { margin: 0; font-weight: inherit; }
   *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
 }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-[data-price] { scroll-margin-top: 88px; }
+#ask-tom { scroll-margin-top: 96px; }

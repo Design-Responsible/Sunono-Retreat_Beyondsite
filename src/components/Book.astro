@@ -8,7 +8,7 @@ import Icon from './Icon.astro';
     <div class="grid">
       <div class="left">
         <div class="section-head">
-          <SectionLabel n="08" label="pricing & contact" />
+          <SectionLabel n="08" label="extras & contact" />
           <h2 class="t-headline" data-reveal>{book.title}</h2>
           <p class="t-body-l intro" data-reveal>{book.intro}</p>
         </div>
@@ -18,29 +18,19 @@ import Icon from './Icon.astro';
         </div>
       </div>
 
-      <form class="price" aria-label="Price for your dates" data-price={book.price} data-fees={JSON.stringify(book.fees)} data-reveal onsubmit="return false">
-        <p class="t-label soft">Book on Airbnb</p>
-        <p class="rate"><span>${book.price}</span> <small>/ night</small></p>
-        <p class="t-small">2 nights minimum · up to 4 guests</p>
-        <label class="field date">
-          <span class="t-label">Arrive</span>
-          <span class="date-row"><span data-arrive-text></span><span class="to t-small" data-depart-text></span></span>
-          <input type="date" data-arrive aria-label="Arrival date" />
-        </label>
-        <div class="steps">
-          <div class="field step"><span class="t-label">Nights</span>
-            <div class="ctl"><button type="button" data-dec="nights" aria-label="One night fewer"><Icon name="minus" /></button><output data-nights>3</output><button type="button" data-inc="nights" aria-label="One night more"><Icon name="plus" /></button></div></div>
-          <div class="field step"><span class="t-label">Guests</span>
-            <div class="ctl"><button type="button" data-dec="guests" aria-label="One guest fewer"><Icon name="minus" /></button><output data-guests>2</output><button type="button" data-inc="guests" aria-label="One guest more"><Icon name="plus" /></button></div></div>
-        </div>
-        <div class="sum" aria-live="polite">
-          <div><span data-line-label></span><span data-line-total></span></div>
-          {book.fees.map(([n, v]) => <div><span>{n}</span><span>${v}</span></div>)}
-          <div class="total"><span>Total</span><span data-total></span></div>
-          <p class="t-caption">Estimate before Airbnb’s service fee.</p>
-        </div>
-        <a class="btn btn-cream wide" data-airbnb href="https://www.airbnb.com/" target="_blank" rel="noopener">Check availability on Airbnb <Icon name="arrow" class="arrow" /></a>
-      </form>
+      <div class="extras" aria-label="Extras">
+        <p class="t-label soft">Extras</p>
+        {book.extras.map((x, i) => (
+          <article class="xcard" data-reveal style={`--d:${i * 0.08}s`}>
+            <span class="xn">{String(i + 1).padStart(2, '0')}</span>
+            <div>
+              <h3>{x.title}</h3>
+              <p class="t-small">{x.text}</p>
+              <button type="button" class="xask" data-extra={x.title}>Ask about this <Icon name="arrow" class="arrow" /></button>
+            </div>
+          </article>
+        ))}
+      </div>
 
       <form id="ask-tom" class="ask" aria-label="Ask Feda" data-reveal style="--d:.1s" onsubmit="event.preventDefault(); this.querySelector('[data-sent]').hidden=false;">
         <p class="t-label soft">Ask Feda</p>
@@ -73,26 +63,22 @@ import Icon from './Icon.astro';
   .host { display: flex; gap: 16px; align-items: center; }
   .host img { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; }
   .host .t-label { color: var(--cream-muted); margin-top: 4px; }
-  .price, .ask { border-radius: var(--radius); padding: 28px; display: flex; flex-direction: column; gap: 12px; }
-  .price { background: var(--rust-deep); }
+  .ask { border-radius: var(--radius); padding: 28px; display: flex; flex-direction: column; gap: 12px; }
   .soft { color: var(--cream-muted); }
-  .rate { display: flex; align-items: baseline; gap: 8px; }
-  .rate span { font-size: 44px; font-weight: 300; letter-spacing: -0.02em; line-height: 1.1; }
-  .rate small { font-size: 15px; color: var(--cream-soft); }
   .field { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); }
   .field .t-label { font-size: 10px; color: var(--cream-muted); }
-  .date { cursor: pointer; }
-  .date-row { display: flex; justify-content: space-between; align-items: baseline; font-size: 16px; }
-  .date input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
-  .steps { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .ctl { display: flex; align-items: center; justify-content: space-between; }
-  .ctl button { width: 28px; height: 28px; border-radius: 50%; background: var(--cream); color: var(--rust); display: grid; place-items: center; }
-  .ctl button :global(svg) { width: 12px; height: 12px; }
-  .ctl output { font-size: 16px; }
-  .sum { display: flex; flex-direction: column; gap: 6px; font-size: 15px; color: var(--cream-soft); padding-top: 4px; }
-  .sum > div { display: flex; justify-content: space-between; }
-  .total { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 6px; color: var(--cream); font-size: 17px; }
   .wide { width: 100%; justify-content: center; height: 46px; margin-top: 6px; }
+  /* extras: stacked cards */
+  .extras { display: flex; flex-direction: column; gap: 12px; }
+  .extras > .t-label { padding: 4px 4px 2px; }
+  .xcard { display: flex; gap: 18px; align-items: flex-start; padding: 24px; border-radius: var(--radius); background: var(--rust-deep); border: 1px solid rgb(255 255 255 / .08); transition: transform .3s var(--ease-out), background .3s; }
+  .xcard:hover { transform: translateY(-2px); background: #3d4585; }
+  .xn { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; letter-spacing: .04em; background: var(--red); color: #fff; }
+  .xcard h3 { font-family: var(--font-head); font-size: 24px; font-weight: 400; letter-spacing: -0.01em; line-height: 1.2; margin: 6px 0 8px; }
+  .xcard .t-small { color: var(--cream-soft); }
+  .xask { margin-top: 14px; display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--cream); border-bottom: 1px solid rgb(255 255 255 / .35); padding-bottom: 2px; }
+  .xask :global(.arrow) { width: 12px; height: 12px; }
+  .xask:hover { border-color: var(--cream); }
   .ask { background: var(--cream); color: var(--ink-text); }
   .ask .soft { color: var(--ink-soft); }
   .ask .field { border-color: var(--ink-line); background: var(--ink-field); }
@@ -112,3 +98,23 @@ import Icon from './Icon.astro';
   @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } .day { flex-direction: column; height: 680px; } }
   .host img[src$='.png'] { object-fit: contain; background: #fff; padding: 10px; box-sizing: border-box; }
 </style>
+
+<script>
+  // "Ask about this" starts a message to Feda in the form beside the cards
+  const ask = document.querySelector<HTMLFormElement>('#ask-tom');
+  const msg = ask?.querySelector<HTMLTextAreaElement>('textarea');
+  document.querySelectorAll<HTMLButtonElement>('[data-extra]').forEach((b) => b.addEventListener('click', () => {
+    if (!ask || !msg) return;
+    const line = `I'd like to ask about ${b.dataset.extra!.toLowerCase()}.`;
+    msg.value = msg.value.trim() ? `${msg.value.trim()}\n${line}` : line;
+    if (innerWidth < 1180) ask.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    ask.querySelector<HTMLInputElement>('input[name=name]')?.focus({ preventScroll: true });
+  }));
+  // dates picked in the header booking bar start the message too
+  addEventListener('sunono:dates', (e) => {
+    if (!msg) return;
+    const d = (e as CustomEvent).detail;
+    const when = new Date(d.arrive + 'T12:00').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'long' });
+    msg.value = `We'd like to stay from ${when} for ${d.nights} night${d.nights === 1 ? '' : 's'}, ${d.guests} guest${d.guests === 1 ? '' : 's'}.`;
+  });
+</script>

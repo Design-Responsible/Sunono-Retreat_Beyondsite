@@ -202,8 +202,8 @@ $$<HTMLFormElement>('[data-hero-book]').forEach((f) => {
     if (!inp.valueAsDate) { try { inp.showPicker(); } catch { inp.focus(); } return; }
     const nights = Math.round((out.valueAsDate!.getTime() - inp.valueAsDate.getTime()) / 864e5);
     dispatchEvent(new CustomEvent('sunono:dates', { detail: { arrive: inp.value, nights, guests } }));
-    // phones: land on the price card itself; wider screens: the whole section fits
-    const target = innerWidth < 900 ? document.querySelector<HTMLElement>('[data-price]') : document.getElementById('book');
+    // phones: land on the Ask Feda form (pre-filled with the dates); wider screens: the whole section fits
+    const target = innerWidth < 900 ? document.getElementById('ask-tom') : document.getElementById('book');
     target?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
   });
   sync();
